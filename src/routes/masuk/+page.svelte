@@ -23,7 +23,7 @@
 </script>
 
 <svelte:head>
-  <title>Masuk Akun — SandangKita</title>
+  <title>Masuk Akun — Ubel</title>
 </svelte:head>
 
 <div class="min-h-screen flex flex-col justify-between gap-gutter-xl px-page-margin py-8">
@@ -31,12 +31,11 @@
   <header class="max-w-md w-full mx-auto flex items-center justify-between">
     <BackLink href="/" label="Kembali ke Toko" />
     <a href="/" class="flex items-center gap-2">
-      <span
-        class="w-7 h-7 rounded-full bg-light-on-surface text-light-surface-container-lowest flex items-center justify-center font-display text-label-lg"
-      >
-        S
-      </span>
-      <span class="font-headline text-title-lg text-light-on-surface">SandangKita</span>
+      <img
+        src="/ubel.png"
+        alt="Ubel"
+        class="h-9 w-14 rounded-md bg-light-on-surface p-0.5 object-contain"
+      />
     </a>
   </header>
 
@@ -88,7 +87,7 @@
               type="email"
               required
               bind:value={email}
-              placeholder="nadia@sandangkita.id"
+              placeholder="nama@email.com"
               inputmode="email"
               autocomplete="email"
               class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest pl-10 pr-3.5 py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none"
@@ -187,7 +186,7 @@
   <!-- Minimal Auth Footer -->
   <footer class="max-w-md w-full mx-auto text-center">
     <p class="font-body text-label-md text-light-on-surface-variant">
-      © 2026 SandangKita · Produk UMKM Fashion Bandung
+      © 2026 Ubel · Terinspirasi dari Ulubelu, Tanggamus
     </p>
   </footer>
 </div>

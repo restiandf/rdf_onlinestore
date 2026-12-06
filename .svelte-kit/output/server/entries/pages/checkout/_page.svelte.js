@@ -12,7 +12,7 @@ function _page($$renderer, $$props) {
 		let postalCode = "12730";
 		head("jbcej5", $$renderer, ($$renderer) => {
 			$$renderer.title(($$renderer) => {
-				$$renderer.push(`<title>Checkout — SandangKita</title>`);
+				$$renderer.push(`<title>Checkout — Ubel</title>`);
 			});
 		});
 		$$renderer.push(`<div class="min-h-screen flex flex-col"><header class="bg-light-surface-container-lowest border-b border-light-outline-variant"><div class="max-w-7xl mx-auto px-page-margin h-14 flex items-center justify-between gap-gutter-md">`);
@@ -20,7 +20,7 @@ function _page($$renderer, $$props) {
 			href: "/keranjang",
 			label: "Kembali ke Keranjang"
 		});
-		$$renderer.push(`<!----> <a href="/" class="flex items-center gap-2"><span class="w-7 h-7 rounded-full bg-light-on-surface text-light-surface-container-lowest flex items-center justify-center font-display text-label-lg">S</span> <span class="font-headline text-title-lg text-light-on-surface whitespace-nowrap">SandangKita</span></a> <div class="inline-flex items-center gap-1.5 font-label text-label-md text-success whitespace-nowrap"><span class="material-symbols-outlined text-title-md" aria-hidden="true">lock</span> <span class="hidden sm:inline">Pembayaran Aman</span></div></div></header> <main class="flex-1 max-w-7xl w-full mx-auto px-page-margin pt-4 pb-10 flex flex-col gap-gutter-xl">`);
+		$$renderer.push(`<!----> <a href="/" class="flex items-center gap-2"><img src="/ubel.png" alt="Ubel" class="h-9 w-14 rounded-md bg-light-on-surface p-0.5 object-contain"/></a> <div class="inline-flex items-center gap-1.5 font-label text-label-md text-success whitespace-nowrap"><span class="material-symbols-outlined text-title-md" aria-hidden="true">lock</span> <span class="hidden sm:inline">Pembayaran Aman</span></div></div></header> <main class="flex-1 max-w-7xl w-full mx-auto px-page-margin pt-4 pb-10 flex flex-col gap-gutter-xl">`);
 		$$renderer.push(`<!--[-1--><h1 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">Pengiriman &amp; Pembayaran</h1> `);
 		if (shop.cart.length === 0) $$renderer.push(`<!--[0--><div class="rounded-[20px] shadow-[0_8px_24px_rgba(0,0,0,0.06)] bg-light-surface-container-lowest p-10 text-center flex flex-col items-center gap-4"><p class="font-body text-body-lg text-light-on-surface-variant">Keranjang belanjamu kosong. Tambahkan produk terlebih dahulu sebelum checkout.</p> <a href="/#katalog" class="px-6 py-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">Belanja Sekarang</a></div>`);
 		else {

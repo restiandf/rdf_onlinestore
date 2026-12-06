@@ -1,6 +1,6 @@
 {
-  "name": "SandangKita",
-  "description": "Fashion UMKM Lokal Modern — Toko busana harian lokal dari mitra penjahit Bandung dan Solo.",
+  "name": "Ubel",
+  "description": "Fashion lokal yang mengambil nama dari Ulubelu, Tanggamus, dengan busana harian dari mitra penjahit.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

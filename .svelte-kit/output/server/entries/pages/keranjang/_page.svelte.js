@@ -9,7 +9,7 @@ function _page($$renderer, $$props) {
 		let promoInput = "";
 		head("19qsl6s", $$renderer, ($$renderer) => {
 			$$renderer.title(($$renderer) => {
-				$$renderer.push(`<title>Keranjang Belanja — SandangKita</title>`);
+				$$renderer.push(`<title>Keranjang Belanja — Ubel</title>`);
 			});
 		});
 		$$renderer.push(`<div class="min-h-screen flex flex-col">`);

@@ -17,7 +17,7 @@
 </script>
 
 <svelte:head>
-  <title>Keranjang Belanja — SandangKita</title>
+  <title>Keranjang Belanja — Ubel</title>
 </svelte:head>
 
 <div class="min-h-screen flex flex-col">

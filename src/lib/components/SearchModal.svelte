@@ -53,7 +53,7 @@
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Cari produk SandangKita"
+      aria-label="Cari produk Ubel"
       tabindex="-1"
       class="relative z-10 w-full max-w-2xl rounded-lg bg-light-surface-container-lowest shadow-lg border border-light-outline-variant overflow-hidden"
     >

@@ -35,7 +35,7 @@
 </script>
 
 <svelte:head>
-  <title>Checkout — SandangKita</title>
+  <title>Checkout — Ubel</title>
 </svelte:head>
 
 <div class="min-h-screen flex flex-col">
@@ -48,14 +48,11 @@
       />
 
       <a href="/" class="flex items-center gap-2">
-        <span
-          class="w-7 h-7 rounded-full bg-light-on-surface text-light-surface-container-lowest flex items-center justify-center font-display text-label-lg"
-        >
-          S
-        </span>
-        <span class="font-headline text-title-lg text-light-on-surface whitespace-nowrap">
-          SandangKita
-        </span>
+        <img
+          src="/ubel.png"
+          alt="Ubel"
+          class="h-9 w-14 rounded-md bg-light-on-surface p-0.5 object-contain"
+        />
       </a>
 
       <div class="inline-flex items-center gap-1.5 font-label text-label-md text-success whitespace-nowrap">

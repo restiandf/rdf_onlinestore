@@ -84,7 +84,7 @@
       {
         id: nextMessageId++,
         sender: 'simulation',
-        text: `Terima kasih, ${customerName}. Ini balasan otomatis simulasi; pesanmu tidak dikirim ke tim SandangKita.`,
+        text: `Terima kasih, ${customerName}. Ini balasan otomatis simulasi; pesanmu tidak dikirim ke tim Ubel.`,
       },
     ];
     draft = '';
@@ -142,7 +142,7 @@
         <div>
           <div class="flex items-center gap-2">
             <h2 id="livechat-title" class="font-title text-title-lg font-bold text-light-on-surface">
-              Chat SandangKita
+              Chat Ubel
             </h2>
             <span class="rounded-full bg-light-secondary-container px-2 py-0.5 font-label text-label-sm text-light-on-secondary-container">
               DEMO

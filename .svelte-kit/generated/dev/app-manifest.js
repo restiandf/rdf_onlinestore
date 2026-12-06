@@ -3,9 +3,11 @@ export const immutable = [];
 export const prerendered = [];
 
 export const assets = [
+	{"path":"four.png"},
 	{"path":"one.png"},
 	{"path":"three.png"},
-	{"path":"two.png"}
+	{"path":"two.png"},
+	{"path":"ubel.png"}
 ];
 
 export const routes = [

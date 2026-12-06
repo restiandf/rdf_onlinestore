@@ -12,9 +12,14 @@
 <footer class="bg-light-surface-container-lowest border-t border-light-outline-variant mt-8">
   <div class="max-w-7xl mx-auto px-page-margin py-12 grid grid-cols-1 md:grid-cols-4 gap-gutter-xl">
     <div class="flex flex-col gap-2">
-      <span class="font-headline text-title-lg text-light-on-surface">SandangKita</span>
+      <img
+        src="/ubel.png"
+        alt="Ubel"
+        class="h-9 w-14 rounded-md bg-light-on-surface p-0.5 object-contain"
+      />
       <p class="font-body text-body-md text-light-on-surface-variant">
-        Busana harian lokal yang rapi, adem, dan tahan lama. Bandung, Indonesia.
+        Ubel mengambil nama dari Ulubelu, Tanggamus. Kami menghadirkan busana harian lokal yang
+        nyaman dan rapi.
       </p>
     </div>
 

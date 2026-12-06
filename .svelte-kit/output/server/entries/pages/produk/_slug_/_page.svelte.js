@@ -16,7 +16,7 @@ function _page($$renderer, $$props) {
 		let activeImage = derived(() => product().images[activeImageIdx] ?? product().images[0]);
 		head("srtp5w", $$renderer, ($$renderer) => {
 			$$renderer.title(($$renderer) => {
-				$$renderer.push(`<title>${escape_html(product().name)} — SandangKita</title>`);
+				$$renderer.push(`<title>${escape_html(product().name)} — Ubel</title>`);
 			});
 		});
 		$$renderer.push(`<div class="min-h-screen flex flex-col">`);

@@ -24,7 +24,7 @@
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Panduan ukuran SandangKita"
+      aria-label="Panduan ukuran Ubel"
       tabindex="-1"
       class="relative z-10 w-full max-w-xl rounded-lg bg-light-surface-container-lowest shadow-lg border border-light-outline-variant p-6 sm:p-8 flex flex-col gap-gutter-md"
     >
@@ -95,7 +95,7 @@
             Bingung pilih antara dua ukuran?
           </p>
           <p class="font-body text-body-md text-light-on-surface-variant">
-            Hubungi penjahit mitra Bandung kami via WhatsApp{' '}
+            Hubungi penjahit mitra kami via WhatsApp{' '}
             <span class="font-mono text-light-on-surface">0812-2345-6789</span> untuk rekomendasi
             sesuai tinggi dan berat badanmu.
           </p>

@@ -12,14 +12,14 @@ function _page($$renderer, $$props) {
 			{
 				eyebrow: "Koleksi pilihan",
 				title: "Gaya harian yang terasa pas.",
-				description: "Busana ringan dan nyaman, dirancang oleh mitra lokal SandangKita.",
-				image: "/one.png",
-				alt: "Model bergaya dengan pilihan tas bernuansa netral",
+				description: "Busana ringan dan nyaman, dirancang oleh mitra lokal Ubel.",
+				image: "/four.png",
+				alt: "Model mengenakan atasan biru keabu-abuan dengan tas punggung hitam",
 				href: "/produk/kemeja-linen-pesisir",
 				cta: "Lihat produk pilihan"
 			},
 			{
-				eyebrow: "Favorit SandangKita",
+				eyebrow: "Favorit Ubel",
 				title: "Pilihan berani untuk hari istimewa.",
 				description: "Sentuhan warna dan detail yang membuat gayamu terasa lebih personal.",
 				image: "/two.png",
@@ -30,7 +30,7 @@ function _page($$renderer, $$props) {
 			{
 				eyebrow: "Dibuat dengan cerita",
 				title: "Lebih dekat dengan karya lokal.",
-				description: "Setiap pilihan dijahit teliti oleh para mitra di Bandung dan Solo.",
+				description: "Setiap pilihan dijahit teliti oleh para mitra yang memahami kebutuhan harian.",
 				image: "/three.png",
 				alt: "Model mengenakan busana krem dengan tas bahu",
 				href: "#cerita-umkm",
@@ -76,7 +76,7 @@ function _page($$renderer, $$props) {
 		}
 		head("1uha8ag", $$renderer, ($$renderer) => {
 			$$renderer.title(($$renderer) => {
-				$$renderer.push(`<title>SandangKita — Fashion UMKM Lokal Modern</title>`);
+				$$renderer.push(`<title>Ubel — Fashion Lokal dari Ulubelu, Tanggamus</title>`);
 			});
 		});
 		$$renderer.push(`<div class="min-h-screen flex flex-col bg-light-surface">`);
@@ -93,7 +93,7 @@ function _page($$renderer, $$props) {
 			}
 			$$renderer.push(`<!--]--></div>`);
 		}
-		$$renderer.push(`<!--]--></div></div> <main class="flex-1"><section class="mx-auto grid max-w-7xl gap-3 px-4 pt-4 md:gap-4 md:px-page-margin md:pt-8 lg:grid-cols-12"><div role="region" aria-roledescription="carousel" aria-label="Kampanye pilihan SandangKita" tabindex="-1" class="relative isolate overflow-hidden rounded-[28px] bg-[#9c4d31] lg:col-span-8">`);
+		$$renderer.push(`<!--]--></div></div> <main class="flex-1"><section class="mx-auto grid max-w-7xl gap-3 px-4 pt-4 md:gap-4 md:px-page-margin md:pt-8 lg:grid-cols-12"><div role="region" aria-roledescription="carousel" aria-label="Kampanye pilihan Ubel" tabindex="-1" class="relative isolate overflow-hidden rounded-[28px] bg-[#9c4d31] lg:col-span-8">`);
 		SafeImage($$renderer, {
 			src: activeHero().image,
 			alt: activeHero().alt,
@@ -117,7 +117,7 @@ function _page($$renderer, $$props) {
 			alt: "",
 			className: "absolute inset-0 z-0 h-full w-full object-cover object-[center_40%] transition-transform duration-surface-enter group-hover:scale-105"
 		});
-		$$renderer.push(`<!----> <span class="absolute inset-0 z-0 bg-gradient-to-t from-black/85 via-black/35 to-black/10" aria-hidden="true"></span> <span class="relative z-10 mt-auto flex flex-col gap-1"><span class="font-title text-title-md font-bold md:text-headline-md">Bingung ukuran?</span> <span class="font-label text-label-md text-white/90">Tanya penjahit Bandung</span></span></button></div></section> <section id="katalog" class="mx-auto max-w-7xl scroll-mt-16 px-4 pb-10 pt-10 md:px-page-margin md:pb-14 md:pt-14"><h2 class="font-headline text-headline-lg-mobile font-extrabold tracking-tight text-light-on-surface md:text-headline-lg">Jelajahi koleksi</h2> <div class="sticky top-0 z-20 -mx-4 mt-4 flex flex-col gap-3 bg-light-surface/90 px-4 py-3 backdrop-blur md:-mx-page-margin md:px-page-margin"><div class="flex gap-2"><label class="relative min-w-0 flex-1"><span class="sr-only">Cari produk</span> <span class="material-symbols-outlined pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-light-on-surface-variant" aria-hidden="true">search</span> <input type="search"${attr("value", shop.catalogQuery)} placeholder="Cari kemeja, tunik, tas…" class="w-full rounded-full border border-light-outline-variant bg-light-surface-container-lowest py-3 pl-12 pr-4 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary/25"/></label> <label class="relative shrink-0"><span class="sr-only">Urutkan produk</span> `);
+		$$renderer.push(`<!----> <span class="absolute inset-0 z-0 bg-gradient-to-t from-black/85 via-black/35 to-black/10" aria-hidden="true"></span> <span class="relative z-10 mt-auto flex flex-col gap-1"><span class="font-title text-title-md font-bold md:text-headline-md">Bingung ukuran?</span> <span class="font-label text-label-md text-white/90">Tanya penjahit kami</span></span></button></div></section> <section id="katalog" class="mx-auto max-w-7xl scroll-mt-16 px-4 pb-10 pt-10 md:px-page-margin md:pb-14 md:pt-14"><h2 class="font-headline text-headline-lg-mobile font-extrabold tracking-tight text-light-on-surface md:text-headline-lg">Jelajahi koleksi</h2> <div class="sticky top-0 z-20 -mx-4 mt-4 flex flex-col gap-3 bg-light-surface/90 px-4 py-3 backdrop-blur md:-mx-page-margin md:px-page-margin"><div class="flex gap-2"><label class="relative min-w-0 flex-1"><span class="sr-only">Cari produk</span> <span class="material-symbols-outlined pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-light-on-surface-variant" aria-hidden="true">search</span> <input type="search"${attr("value", shop.catalogQuery)} placeholder="Cari kemeja, tunik, tas…" class="w-full rounded-full border border-light-outline-variant bg-light-surface-container-lowest py-3 pl-12 pr-4 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary/25"/></label> <label class="relative shrink-0"><span class="sr-only">Urutkan produk</span> `);
 		$$renderer.select({
 			value: shop.catalogSortKey,
 			class: "h-12 w-[148px] cursor-pointer appearance-none rounded-full border border-light-outline-variant bg-light-surface-container-lowest py-3 pl-4 pr-10 font-label text-label-md text-light-on-surface focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary/25 md:w-auto"
@@ -183,9 +183,9 @@ function _page($$renderer, $$props) {
 			alt: "Model mengenakan busana krem dengan tas bahu",
 			className: "aspect-[4/3] h-full w-full object-cover lg:aspect-auto"
 		});
-		$$renderer.push(`<!----></div> <div class="flex flex-col items-start gap-5 p-6 md:p-10 lg:col-span-6 lg:p-12"><h2 class="font-headline text-headline-lg-mobile font-extrabold tracking-tight text-balance md:text-headline-lg">Dari tangan terampil, hadir untuk keseharianmu.</h2> <p class="font-body text-body-md text-pretty text-white/75">Setiap potong pakaian SandangKita dikerjakan dalam jumlah terukur oleh 18 penjahit mitra
-            di Bandung dan Solo. Tidak ada stok berlebih, jahitan lebih teliti, dan upah pengrajin
-            lebih adil.</p> <dl class="grid w-full grid-cols-3 gap-3"><!--[-->`);
+		$$renderer.push(`<!----></div> <div class="flex flex-col items-start gap-5 p-6 md:p-10 lg:col-span-6 lg:p-12"><h2 class="font-headline text-headline-lg-mobile font-extrabold tracking-tight text-balance md:text-headline-lg">Dari tangan terampil, hadir untuk keseharianmu.</h2> <p class="font-body text-body-md text-pretty text-white/75">Nama Ubel diambil dari Ulubelu, Tanggamus. Kami menghadirkan busana harian yang nyaman
+            dan dikerjakan dengan teliti oleh 18 penjahit mitra. Produksi dalam jumlah terukur
+            membantu mengurangi stok berlebih dan mendukung upah pengrajin yang lebih adil.</p> <dl class="grid w-full grid-cols-3 gap-3"><!--[-->`);
 		const each_array_5 = ensure_array_like(storyStats);
 		for (let $$index_5 = 0, $$length = each_array_5.length; $$index_5 < $$length; $$index_5++) {
 			let stat = each_array_5[$$index_5];

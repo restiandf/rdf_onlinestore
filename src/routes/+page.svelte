@@ -17,17 +17,17 @@
     {
       eyebrow: 'Koleksi pilihan',
       title: 'Gaya harian yang terasa pas.',
-      description: 'Busana ringan dan nyaman, dirancang oleh mitra lokal SandangKita.',
-      image: '/one.png',
-      alt: 'Model bergaya dengan pilihan tas bernuansa netral',
+      description: 'Busana ringan dan nyaman, dirancang oleh mitra lokal Ubel.',
+      image: '/four.png',
+      alt: 'Model mengenakan atasan biru keabu-abuan dengan tas punggung hitam',
       href: '/produk/kemeja-linen-pesisir',
       cta: 'Lihat produk pilihan',
     },
     {
-      eyebrow: 'Favorit SandangKita',
+      eyebrow: 'Favorit Ubel',
       title: 'Pilihan berani untuk hari istimewa.',
       description: 'Sentuhan warna dan detail yang membuat gayamu terasa lebih personal.',
-      image: '/two.png',
+      image: '/one.png',
       alt: 'Model mengenakan busana merah dengan aksesori',
       href: '/produk/tunik-tenun-sekar',
       cta: 'Lihat pilihan',
@@ -35,7 +35,7 @@
     {
       eyebrow: 'Dibuat dengan cerita',
       title: 'Lebih dekat dengan karya lokal.',
-      description: 'Setiap pilihan dijahit teliti oleh para mitra di Bandung dan Solo.',
+      description: 'Setiap pilihan dijahit teliti oleh para mitra yang memahami kebutuhan harian.',
       image: '/three.png',
       alt: 'Model mengenakan busana krem dengan tas bahu',
       href: '#cerita-umkm',
@@ -153,7 +153,7 @@
 </script>
 
 <svelte:head>
-  <title>SandangKita — Fashion UMKM Lokal Modern</title>
+  <title>Ubel — Fashion Lokal dari Ulubelu, Tanggamus</title>
 </svelte:head>
 
 <div class="min-h-screen flex flex-col bg-light-surface">
@@ -181,7 +181,7 @@
       <div
         role="region"
         aria-roledescription="carousel"
-        aria-label="Kampanye pilihan SandangKita"
+        aria-label="Kampanye pilihan Ubel"
         tabindex="-1"
         onkeydown={onHeroKeydown}
         ontouchstart={onTouchStart}
@@ -280,7 +280,7 @@
           class="group relative isolate flex min-h-[170px] cursor-pointer flex-col overflow-hidden rounded-[28px] p-4 text-left text-white transition-transform active:scale-[0.98] md:p-7"
         >
           <SafeImage
-            src="/two.png"
+            src="/one.png"
             alt=""
             className="absolute inset-0 z-0 h-full w-full object-cover transition-transform duration-surface-enter group-hover:scale-105"
           />
@@ -323,7 +323,7 @@
             <span class="font-title text-title-md font-bold md:text-headline-md">
               Bingung ukuran?
             </span>
-            <span class="font-label text-label-md text-white/90">Tanya penjahit Bandung</span>
+            <span class="font-label text-label-md text-white/90">Tanya penjahit kami</span>
           </span>
         </button>
       </div>
@@ -506,8 +506,8 @@
       <div class="grid grid-cols-1 overflow-hidden rounded-[28px] bg-light-on-surface text-white lg:grid-cols-12">
         <div class="lg:col-span-6">
           <SafeImage
-            src="/three.png"
-            alt="Model mengenakan busana krem dengan tas bahu"
+            src="/one.png"
+            alt="Model mengenakan atasan biru keabu-abuan dengan tas punggung hitam"
             className="aspect-[4/3] h-full w-full object-cover lg:aspect-auto"
           />
         </div>
@@ -516,9 +516,9 @@
             Dari tangan terampil, hadir untuk keseharianmu.
           </h2>
           <p class="font-body text-body-md text-pretty text-white/75">
-            Setiap potong pakaian SandangKita dikerjakan dalam jumlah terukur oleh 18 penjahit mitra
-            di Bandung dan Solo. Tidak ada stok berlebih, jahitan lebih teliti, dan upah pengrajin
-            lebih adil.
+            Nama Ubel diambil dari Ulubelu, Tanggamus. Kami menghadirkan busana harian yang nyaman
+            dan dikerjakan dengan teliti oleh 18 penjahit mitra. Produksi dalam jumlah terukur
+            membantu mengurangi stok berlebih dan mendukung upah pengrajin yang lebih adil.
           </p>
           <dl class="grid w-full grid-cols-3 gap-3">
             {#each storyStats as stat (stat.label)}

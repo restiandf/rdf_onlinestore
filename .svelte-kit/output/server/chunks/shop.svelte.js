@@ -430,7 +430,7 @@ var ShopStore = class {
 		const derivedName = name?.trim() || cleanEmail.split("@")[0].replace(/[._-]/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
 		this.user = {
 			name: derivedName || "Nadia Kusuma",
-			email: cleanEmail || "nadia@sandangkita.id",
+			email: cleanEmail || "nadia@example.com",
 			phone: "0812-8899-1122"
 		};
 		this.persistUser();
@@ -439,7 +439,7 @@ var ShopStore = class {
 	loginWithGoogle() {
 		this.user = {
 			name: "Nadia Kusuma",
-			email: "nadia@sandangkita.id",
+			email: "nadia@example.com",
 			phone: "0812-8899-1122"
 		};
 		this.persistUser();

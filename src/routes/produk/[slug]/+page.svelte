@@ -43,7 +43,7 @@
 </script>
 
 <svelte:head>
-  <title>{product.name} — SandangKita</title>
+  <title>{product.name} — Ubel</title>
 </svelte:head>
 
 <div class="min-h-screen flex flex-col">

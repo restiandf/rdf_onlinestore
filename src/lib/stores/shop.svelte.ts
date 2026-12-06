@@ -198,7 +198,7 @@ class ShopStore {
         .replace(/\b\w/g, (c) => c.toUpperCase());
     this.user = {
       name: derivedName || 'Nadia Kusuma',
-      email: cleanEmail || 'nadia@sandangkita.id',
+      email: cleanEmail || 'nadia@example.com',
       phone: '0812-8899-1122',
     };
     this.persistUser();
@@ -208,7 +208,7 @@ class ShopStore {
   loginWithGoogle() {
     this.user = {
       name: 'Nadia Kusuma',
-      email: 'nadia@sandangkita.id',
+      email: 'nadia@example.com',
       phone: '0812-8899-1122',
     };
     this.persistUser();
