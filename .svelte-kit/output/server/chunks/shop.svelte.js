@@ -318,6 +318,8 @@ var ShopStore = class {
 	lastOrder = readStorage(STORAGE_KEYS.order, null);
 	isSearchOpen = false;
 	isSizeGuideOpen = false;
+	isLiveChatOpen = false;
+	liveChatOpenedFromFooter = false;
 	toastMessage = null;
 	toastShowCartLink = false;
 	toastTimer = null;
@@ -429,8 +431,8 @@ var ShopStore = class {
 		const cleanEmail = email.trim();
 		const derivedName = name?.trim() || cleanEmail.split("@")[0].replace(/[._-]/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
 		this.user = {
-			name: derivedName || "Nadia Kusuma",
-			email: cleanEmail || "nadia@example.com",
+			name: derivedName || "restiandf",
+			email: cleanEmail || "restiandf@example.com",
 			phone: "0812-8899-1122"
 		};
 		this.persistUser();
@@ -438,8 +440,8 @@ var ShopStore = class {
 	}
 	loginWithGoogle() {
 		this.user = {
-			name: "Nadia Kusuma",
-			email: "nadia@example.com",
+			name: "restiandf",
+			email: "restiandf@example.com",
 			phone: "0812-8899-1122"
 		};
 		this.persistUser();

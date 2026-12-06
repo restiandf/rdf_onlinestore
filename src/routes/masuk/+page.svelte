@@ -66,7 +66,7 @@
                 type="text"
                 required
                 bind:value={name}
-                placeholder="Nadia Kusuma"
+                placeholder="restiandf"
                 class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest pl-10 pr-3.5 py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none"
               />
             </div>

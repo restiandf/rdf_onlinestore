@@ -112,6 +112,21 @@
         <span class="material-symbols-outlined text-title-md" aria-hidden="true">search</span>
       </button>
 
+      <a
+        href="/keranjang"
+        aria-label={`Buka keranjang belanja, ${shop.totalCartQuantity} barang`}
+        class="inline-flex items-center gap-1.5 px-2.5 h-9 rounded-full bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container transition-colors duration-state-change whitespace-nowrap sm:gap-2 sm:px-4"
+      >
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>
+        <span class="hidden sm:inline">Keranjang</span>
+        <span
+          aria-hidden="true"
+          class="px-1.5 py-0.5 rounded-full bg-light-secondary text-light-on-secondary font-mono text-label-md tabular-nums"
+        >
+          {shop.totalCartQuantity}
+        </span>
+      </a>
+
       {#if shop.user}
         <div class="relative">
           <button
@@ -172,20 +187,6 @@
           <span class="hidden sm:inline">Masuk</span>
         </a>
       {/if}
-
-      <a
-        href="/keranjang"
-        aria-label="Buka keranjang belanja"
-        class="inline-flex items-center gap-2 px-4 h-9 rounded-full bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container transition-colors duration-state-change whitespace-nowrap"
-      >
-        <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>
-        <span>Keranjang</span>
-        <span
-          class="px-1.5 py-0.5 rounded-full bg-light-secondary text-light-on-secondary font-mono text-label-md tabular-nums"
-        >
-          {shop.totalCartQuantity}
-        </span>
-      </a>
     </div>
   </div>
 </header>

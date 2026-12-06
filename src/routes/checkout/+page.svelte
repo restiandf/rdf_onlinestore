@@ -5,7 +5,7 @@
   import { shop } from '#lib/stores/shop.svelte';
   import type { OrderRecord } from '#lib/types';
 
-  let name = $state(shop.user?.name ?? 'Nadia Kusuma');
+  let name = $state(shop.user?.name ?? 'restiandf');
   let whatsapp = $state(shop.user?.phone ?? '0812-8899-1122');
   let address = $state('Jl. Kemang Timur No. 42, Mampang Prapatan');
   let city = $state('Jakarta Selatan, DKI Jakarta');

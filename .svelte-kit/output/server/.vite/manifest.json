@@ -24,21 +24,14 @@
     "name": "StoreHeader",
     "imports": [
       "_server2.js",
-      "_navigation.js",
+      "_state.js",
       "_shop.svelte.js",
-      "_state.js"
+      "_navigation.js"
     ]
   },
   "_functions.js": {
     "file": "chunks/functions.js",
     "name": "functions"
-  },
-  "_index-server.js": {
-    "file": "chunks/index-server.js",
-    "name": "index-server",
-    "imports": [
-      "_server2.js"
-    ]
   },
   "_internal.js": {
     "file": "chunks/internal.js",
@@ -73,8 +66,7 @@
     "file": "chunks/state.js",
     "name": "state",
     "imports": [
-      "_server2.js",
-      "_index-server.js"
+      "_server2.js"
     ]
   },
   "node_modules/@sveltejs/kit/src/runtime/app/server/remote/index.js": {
@@ -131,13 +123,13 @@
     "isEntry": true,
     "imports": [
       "_server2.js",
-      "_index-server.js",
-      "_navigation.js",
+      "_state.js",
       "_shop.svelte.js",
+      "_navigation.js",
       "_SafeImage.js"
     ],
     "css": [
-      "_app/immutable/assets/_layout.S1HCaX8Z.css"
+      "_app/immutable/assets/_layout.DMkLFlwx.css"
     ]
   },
   "src/routes/+layout.ts": {

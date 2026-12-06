@@ -68,6 +68,8 @@ class ShopStore {
   lastOrder = $state<OrderRecord | null>(readStorage<OrderRecord | null>(STORAGE_KEYS.order, null));
   isSearchOpen = $state(false);
   isSizeGuideOpen = $state(false);
+  isLiveChatOpen = $state(false);
+  liveChatOpenedFromFooter = $state(false);
   toastMessage = $state<string | null>(null);
   toastShowCartLink = $state(false);
 
@@ -197,8 +199,8 @@ class ShopStore {
         .replace(/[._-]/g, ' ')
         .replace(/\b\w/g, (c) => c.toUpperCase());
     this.user = {
-      name: derivedName || 'Nadia Kusuma',
-      email: cleanEmail || 'nadia@example.com',
+      name: derivedName || 'restiandf',
+      email: cleanEmail || 'restiandf@example.com',
       phone: '0812-8899-1122',
     };
     this.persistUser();
@@ -207,8 +209,8 @@ class ShopStore {
 
   loginWithGoogle() {
     this.user = {
-      name: 'Nadia Kusuma',
-      email: 'nadia@example.com',
+      name: 'restiandf',
+      email: 'restiandf@example.com',
       phone: '0812-8899-1122',
     };
     this.persistUser();

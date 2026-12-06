@@ -153,7 +153,7 @@
 </script>
 
 <svelte:head>
-  <title>Ubel — Fashion Lokal dari Ulubelu, Tanggamus</title>
+  <title>Ubel | Fashion Lokal</title>
 </svelte:head>
 
 <div class="min-h-screen flex flex-col bg-light-surface">

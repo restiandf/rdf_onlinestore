@@ -5,7 +5,7 @@ import { i as PRODUCTS, r as COURIERS, s as formatRupiah, t as shop } from "../.
 // src/routes/checkout/+page.svelte
 function _page($$renderer, $$props) {
 	$$renderer.component(($$renderer) => {
-		let name = shop.user?.name ?? "Nadia Kusuma";
+		let name = shop.user?.name ?? "restiandf";
 		let whatsapp = shop.user?.phone ?? "0812-8899-1122";
 		let address = "Jl. Kemang Timur No. 42, Mampang Prapatan";
 		let city = "Jakarta Selatan, DKI Jakarta";

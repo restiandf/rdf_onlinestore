@@ -1,5 +1,7 @@
 <script lang="ts">
+  import { page } from '$app/state';
   import { tick } from 'svelte';
+  import { shop } from '#lib/stores/shop.svelte';
 
   type ChatMessage = {
     id: number;
@@ -7,7 +9,7 @@
     text: string;
   };
 
-  let isOpen = $state(false);
+  let wasOpen = false;
   let hasStarted = $state(false);
   let customerName = $state('');
   let customerContact = $state('');
@@ -20,8 +22,22 @@
   let nameInput = $state<HTMLInputElement>();
   let messageInput = $state<HTMLInputElement>();
 
-  async function openChat() {
-    isOpen = true;
+  let hasStoreFooter = $derived(
+    page.url.pathname === '/' ||
+      page.url.pathname === '/keranjang' ||
+      page.url.pathname.startsWith('/produk/')
+  );
+
+  $effect(() => {
+    if (shop.isLiveChatOpen && !wasOpen) {
+      wasOpen = true;
+      void focusChatInput();
+    } else if (!shop.isLiveChatOpen) {
+      wasOpen = false;
+    }
+  });
+
+  async function focusChatInput() {
     await tick();
     if (hasStarted) {
       messageInput?.focus();
@@ -30,10 +46,18 @@
     }
   }
 
+  function openChat() {
+    shop.liveChatOpenedFromFooter = false;
+    shop.isLiveChatOpen = true;
+  }
+
   async function closeChat() {
-    isOpen = false;
+    shop.isLiveChatOpen = false;
     await tick();
-    launcherButton?.focus();
+    const focusTarget = shop.liveChatOpenedFromFooter
+      ? document.getElementById('footer-live-chat') ?? launcherButton
+      : launcherButton;
+    focusTarget?.focus();
   }
 
   function isValidContact(value: string) {
@@ -91,7 +115,7 @@
   }
 
   function handleWindowKeydown(event: KeyboardEvent) {
-    if (!isOpen) return;
+    if (!shop.isLiveChatOpen) return;
 
     if (event.key === 'Escape') {
       event.preventDefault();
@@ -127,7 +151,7 @@
 
 <svelte:window onkeydown={handleWindowKeydown} />
 
-{#if isOpen}
+{#if shop.isLiveChatOpen}
   <div class="fixed inset-0 z-40 flex items-end justify-center bg-black/35 sm:justify-end sm:bg-black/15 sm:p-6">
     <div class="absolute inset-0" aria-hidden="true"></div>
     <dialog
@@ -277,9 +301,9 @@
     bind:this={launcherButton}
     type="button"
     aria-label="Buka live chat demo"
-    aria-expanded={isOpen}
+    aria-expanded={shop.isLiveChatOpen}
     onclick={openChat}
-    class="fixed bottom-5 right-5 z-40 inline-flex h-14 cursor-pointer items-center gap-2 rounded-full bg-light-primary px-5 font-label text-label-lg text-light-on-primary shadow-lg transition-transform hover:scale-[1.03] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
+    class={`fixed bottom-5 right-5 z-40 ${hasStoreFooter ? 'hidden md:inline-flex' : 'inline-flex'} h-14 cursor-pointer items-center gap-2 rounded-full bg-light-primary px-5 font-label text-label-lg text-light-on-primary shadow-lg transition-transform hover:scale-[1.03] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary`}
   >
     <span class="material-symbols-outlined" aria-hidden="true">chat</span>
     <span>Chat</span>

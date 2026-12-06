@@ -65,6 +65,18 @@
       >
         Panduan Ukuran
       </button>
+      <button
+        id="footer-live-chat"
+        type="button"
+        aria-haspopup="dialog"
+        onclick={() => {
+          shop.liveChatOpenedFromFooter = true;
+          shop.isLiveChatOpen = true;
+        }}
+        class="font-body text-body-md text-light-on-surface-variant hover:text-light-primary cursor-pointer"
+      >
+        Live chat
+      </button>
       <a
         href="/#cerita-umkm"
         class="font-body text-body-md text-light-on-surface-variant hover:text-light-primary"

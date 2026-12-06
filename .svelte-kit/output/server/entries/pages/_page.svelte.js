@@ -22,7 +22,7 @@ function _page($$renderer, $$props) {
 				eyebrow: "Favorit Ubel",
 				title: "Pilihan berani untuk hari istimewa.",
 				description: "Sentuhan warna dan detail yang membuat gayamu terasa lebih personal.",
-				image: "/two.png",
+				image: "/one.png",
 				alt: "Model mengenakan busana merah dengan aksesori",
 				href: "/produk/tunik-tenun-sekar",
 				cta: "Lihat pilihan"
@@ -76,7 +76,7 @@ function _page($$renderer, $$props) {
 		}
 		head("1uha8ag", $$renderer, ($$renderer) => {
 			$$renderer.title(($$renderer) => {
-				$$renderer.push(`<title>Ubel — Fashion Lokal dari Ulubelu, Tanggamus</title>`);
+				$$renderer.push(`<title>Ubel | Fashion Lokal</title>`);
 			});
 		});
 		$$renderer.push(`<div class="min-h-screen flex flex-col bg-light-surface">`);
@@ -107,7 +107,7 @@ function _page($$renderer, $$props) {
 		}
 		$$renderer.push(`<!--]--></div> <div class="hidden items-center gap-2 sm:flex"><button type="button" aria-label="Kampanye sebelumnya" class="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-white/20 text-white backdrop-blur transition-colors hover:bg-white/35"><span class="material-symbols-outlined" aria-hidden="true">arrow_back</span></button> <button type="button" aria-label="Kampanye berikutnya" class="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-white/20 text-white backdrop-blur transition-colors hover:bg-white/35"><span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></button></div></div></div> <div class="grid grid-cols-2 gap-3 md:gap-4 lg:col-span-4 lg:grid-cols-1 lg:grid-rows-2"><button type="button" class="group relative isolate flex min-h-[170px] cursor-pointer flex-col overflow-hidden rounded-[28px] p-4 text-left text-white transition-transform active:scale-[0.98] md:p-7">`);
 		SafeImage($$renderer, {
-			src: "/two.png",
+			src: "/one.png",
 			alt: "",
 			className: "absolute inset-0 z-0 h-full w-full object-cover transition-transform duration-surface-enter group-hover:scale-105"
 		});
@@ -179,8 +179,8 @@ function _page($$renderer, $$props) {
 		} else $$renderer.push(`<!--[-1--><div class="rounded-3xl border border-dashed border-light-outline-variant bg-light-surface-container-lowest px-6 py-12 text-center"><span class="material-symbols-outlined text-[40px] text-light-on-surface-variant" aria-hidden="true">search_off</span> <h3 class="mt-2 font-title text-title-lg font-bold text-light-on-surface">Produk tidak ditemukan</h3> <p class="mx-auto mt-2 max-w-sm font-body text-body-md text-light-on-surface-variant">${escape_html(shop.catalogQuery.trim() ? `Tidak ada hasil untuk "${shop.catalogQuery.trim()}". Coba kata kunci lain atau hapus filter.` : "Belum ada produk untuk pilihan ini. Coba kategori lain.")}</p> <button type="button" class="mt-5 cursor-pointer rounded-full bg-light-primary px-5 py-3 font-label text-label-md text-light-on-primary transition-transform active:scale-95">Tampilkan semua produk</button></div>`);
 		$$renderer.push(`<!--]--></section> <section id="cerita-umkm" class="mx-auto max-w-7xl scroll-mt-16 px-4 pb-12 md:px-page-margin md:pb-16"><div class="grid grid-cols-1 overflow-hidden rounded-[28px] bg-light-on-surface text-white lg:grid-cols-12"><div class="lg:col-span-6">`);
 		SafeImage($$renderer, {
-			src: "/three.png",
-			alt: "Model mengenakan busana krem dengan tas bahu",
+			src: "/one.png",
+			alt: "Model mengenakan atasan biru keabu-abuan dengan tas punggung hitam",
 			className: "aspect-[4/3] h-full w-full object-cover lg:aspect-auto"
 		});
 		$$renderer.push(`<!----></div> <div class="flex flex-col items-start gap-5 p-6 md:p-10 lg:col-span-6 lg:p-12"><h2 class="font-headline text-headline-lg-mobile font-extrabold tracking-tight text-balance md:text-headline-lg">Dari tangan terampil, hadir untuk keseharianmu.</h2> <p class="font-body text-body-md text-pretty text-white/75">Nama Ubel diambil dari Ulubelu, Tanggamus. Kami menghadirkan busana harian yang nyaman

@@ -1,5 +1,4 @@
 import { s as getContext } from "./server2.js";
-import "./index-server.js";
 // node_modules/@sveltejs/kit/src/runtime/app/state/server.js
 function context() {
 	return getContext("__request__");
