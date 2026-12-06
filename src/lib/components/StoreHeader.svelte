@@ -1,4 +1,4 @@
-<script lang="ts">
+﻿<script lang="ts">
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { shop } from '#lib/stores/shop.svelte';
@@ -155,6 +155,16 @@
                   {shop.user.email}
                 </p>
               </div>
+              <a
+                href="/buyer/dashboard"
+                onclick={() => {
+                  accountMenuOpen = false;
+                }}
+                class="block w-full text-left px-3 py-2 mt-1 rounded-sm font-body text-body-md text-light-on-surface hover:bg-light-surface-container-low"
+              >
+                <span class="material-symbols-outlined text-title-md mr-2" aria-hidden="true">dashboard</span>
+                Dashboard
+              </a>
               <a
                 href="/keranjang"
                 onclick={() => {

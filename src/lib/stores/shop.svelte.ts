@@ -1,4 +1,4 @@
-import { browser } from '$app/env';
+﻿import { browser } from '$app/env';
 import { COURIERS, PRODUCTS, PROMO_CODES } from '../data/catalog';
 import type {
   CartItem,
@@ -27,10 +27,11 @@ const DEFAULT_CART: CartItem[] = [
 ];
 
 const STORAGE_KEYS = {
-  cart: 'sandangkita_cart_v1',
-  promo: 'sandangkita_promo_v1',
-  user: 'sandangkita_user_v1',
-  order: 'sandangkita_last_order_v1',
+  cart: 'ubel_cart_v1',
+  promo: 'ubel_promo_v1',
+  user: 'ubel_user_v1',
+  order: 'ubel_last_order_v1',
+  orderHistory: 'ubel_order_history_v1',
 };
 
 function readStorage<T>(key: string, fallback: T): T {
@@ -66,6 +67,7 @@ class ShopStore {
   paymentMethod = $state<PaymentMethod>('qris');
   user = $state<UserAccount | null>(readStorage<UserAccount | null>(STORAGE_KEYS.user, null));
   lastOrder = $state<OrderRecord | null>(readStorage<OrderRecord | null>(STORAGE_KEYS.order, null));
+  orderHistory = $state<OrderRecord[]>(readStorage<OrderRecord[]>(STORAGE_KEYS.orderHistory, []));
   isSearchOpen = $state(false);
   isSizeGuideOpen = $state(false);
   isLiveChatOpen = $state(false);
@@ -125,6 +127,20 @@ class ShopStore {
       } else {
         localStorage.removeItem(STORAGE_KEYS.user);
       }
+    } catch {
+      // ignore
+    }
+  }
+
+  updateUser(user: UserAccount) {
+    this.user = user;
+    this.persistUser();
+  }
+
+  private persistOrderHistory() {
+    if (!browser) return;
+    try {
+      localStorage.setItem(STORAGE_KEYS.orderHistory, JSON.stringify(this.orderHistory));
     } catch {
       // ignore
     }
@@ -270,6 +286,8 @@ class ShopStore {
     };
 
     this.lastOrder = record;
+    this.orderHistory = [record, ...this.orderHistory];
+    this.persistOrderHistory();
     if (browser) {
       try {
         localStorage.setItem(STORAGE_KEYS.order, JSON.stringify(record));

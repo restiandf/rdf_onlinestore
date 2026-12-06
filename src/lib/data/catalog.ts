@@ -1,12 +1,12 @@
 import type { CourierOption, Product, ProductCategory } from '../types';
 
 export const IMAGES = {
-  heroLookbook: '/fashion.png',
-  kemejaLinen: '/fashion.png',
-  tunikTenun: '/fashion.png',
-  celanaKulot: '/fashion.png',
-  outerDenim: '/fashion.png',
-  umkmWorkshop: '/fashion.png',
+  heroLookbook: '/one.png',
+  kemejaLinen: '/four.png',
+  tunikTenun: '/one.png',
+  celanaKulot: '/two.png',
+  outerDenim: '/three.png',
+  umkmWorkshop: '/three.png',
 };
 
 export const CATEGORY_FILTERS: Array<{ id: ProductCategory; label: string }> = [
@@ -171,6 +171,10 @@ export const SIZE_GUIDE_ROWS = [
 
 export function formatRupiah(amount: number): string {
   return `Rp ${amount.toLocaleString('id-ID')}`;
+}
+
+export function resolveProductImage(productId: string, fallback = '/two.png'): string {
+  return PRODUCTS.find((product) => product.id === productId)?.images[0]?.src ?? fallback;
 }
 
 export function findProductBySlug(slug: string): Product {
