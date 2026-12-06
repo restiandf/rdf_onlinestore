@@ -308,6 +308,8 @@ function readStorage(key, fallback) {
 }
 var ShopStore = class {
 	activeCategory = "semua";
+	catalogQuery = "";
+	catalogSortKey = "relevan";
 	cart = readStorage(STORAGE_KEYS.cart, DEFAULT_CART);
 	promoCode = "LOKALHEMAT15";
 	selectedCourierId = "jne";

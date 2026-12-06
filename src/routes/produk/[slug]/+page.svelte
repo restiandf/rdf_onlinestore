@@ -40,10 +40,6 @@
     await goto('/checkout');
   }
 
-  async function goToCategory() {
-    shop.activeCategory = product.category;
-    await goto('/#katalog');
-  }
 </script>
 
 <svelte:head>
@@ -54,7 +50,7 @@
   <StoreHeader />
 
   <main class="flex-1 max-w-7xl w-full mx-auto px-page-margin py-4 flex flex-col gap-gutter-md">
-    <BackLink label="Kembali ke koleksi" onclick={goToCategory} />
+    <BackLink href="/#katalog" label="Kembali ke koleksi" />
 
     <!-- 2-Column Product Detail -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">

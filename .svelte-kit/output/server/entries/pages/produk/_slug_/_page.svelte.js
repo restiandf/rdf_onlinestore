@@ -1,10 +1,10 @@
 import { a as head, c as attr, i as ensure_array_like, r as derived, t as attr_class, u as escape_html } from "../../../../chunks/server2.js";
-import { n as goto } from "../../../../chunks/navigation.js";
+import "../../../../chunks/navigation.js";
 import { t as page } from "../../../../chunks/state.js";
 import { t as BackLink } from "../../../../chunks/BackLink.js";
 import { t as SafeImage } from "../../../../chunks/SafeImage.js";
 import { n as StoreFooter, t as StoreHeader } from "../../../../chunks/StoreHeader.js";
-import { o as findProductBySlug, s as formatRupiah, t as shop } from "../../../../chunks/shop.svelte.js";
+import { o as findProductBySlug, s as formatRupiah } from "../../../../chunks/shop.svelte.js";
 // src/routes/produk/[slug]/+page.svelte
 function _page($$renderer, $$props) {
 	$$renderer.component(($$renderer) => {
@@ -14,10 +14,6 @@ function _page($$renderer, $$props) {
 		let selectedSize = "M";
 		let quantity = 1;
 		let activeImage = derived(() => product().images[activeImageIdx] ?? product().images[0]);
-		async function goToCategory() {
-			shop.activeCategory = product().category;
-			await goto("/#katalog");
-		}
 		head("srtp5w", $$renderer, ($$renderer) => {
 			$$renderer.title(($$renderer) => {
 				$$renderer.push(`<title>${escape_html(product().name)} — SandangKita</title>`);
@@ -27,8 +23,8 @@ function _page($$renderer, $$props) {
 		StoreHeader($$renderer, {});
 		$$renderer.push(`<!----> <main class="flex-1 max-w-7xl w-full mx-auto px-page-margin py-4 flex flex-col gap-gutter-md">`);
 		BackLink($$renderer, {
-			label: "Kembali ke koleksi",
-			onclick: goToCategory
+			href: "/#katalog",
+			label: "Kembali ke koleksi"
 		});
 		$$renderer.push(`<!----> <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start"><div class="lg:col-span-5 flex flex-col gap-gutter-sm"><div class="rounded-[20px] shadow-[0_8px_24px_rgba(0,0,0,0.07)] bg-[#9c4d31] overflow-hidden">`);
 		SafeImage($$renderer, {

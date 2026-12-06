@@ -46,6 +46,8 @@ function readStorage<T>(key: string, fallback: T): T {
 
 class ShopStore {
   activeCategory = $state<ProductCategory>('semua');
+  catalogQuery = $state('');
+  catalogSortKey = $state<'relevan' | 'terlaris' | 'termurah' | 'termahal'>('relevan');
   cart = $state<CartItem[]>(readStorage<CartItem[]>(STORAGE_KEYS.cart, DEFAULT_CART));
   promoCode = $state<string | null>(
     browser

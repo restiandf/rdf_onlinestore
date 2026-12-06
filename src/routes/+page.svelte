@@ -5,14 +5,10 @@
   import { CATEGORY_FILTERS, PRODUCTS, formatRupiah } from '#lib/data/catalog';
   import { shop } from '#lib/stores/shop.svelte';
 
-  type SortKey = 'relevan' | 'terlaris' | 'termurah' | 'termahal';
-
   const PROMO_CODE = 'LOKALHEMAT15';
 
   let activeHeroIndex = $state(0);
   let heroPaused = $state(false);
-  let query = $state('');
-  let sortKey = $state<SortKey>('relevan');
   let codeCopied = $state(false);
   let wishlist = $state<Array<string | number>>([]);
   let touchStartX = 0;
@@ -68,21 +64,21 @@
         ? [...PRODUCTS]
         : PRODUCTS.filter((product) => product.category === shop.activeCategory);
 
-    const q = query.trim().toLowerCase();
+    const q = shop.catalogQuery.trim().toLowerCase();
     if (q) {
       products = products.filter((product) =>
         `${product.name} ${product.subtitle}`.toLowerCase().includes(q)
       );
     }
 
-    if (sortKey === 'terlaris') {
+    if (shop.catalogSortKey === 'terlaris') {
       products.sort((a, b) => {
         const bestsellerRank = Number(b.badge === 'Terlaris') - Number(a.badge === 'Terlaris');
         return bestsellerRank || b.reviewCount - a.reviewCount;
       });
-    } else if (sortKey === 'termurah') {
+    } else if (shop.catalogSortKey === 'termurah') {
       products.sort((a, b) => a.price - b.price);
-    } else if (sortKey === 'termahal') {
+    } else if (shop.catalogSortKey === 'termahal') {
       products.sort((a, b) => b.price - a.price);
     }
 
@@ -90,7 +86,9 @@
   });
 
   let hasActiveFilters = $derived(
-    shop.activeCategory !== 'semua' || query.trim() !== '' || sortKey !== 'relevan'
+    shop.activeCategory !== 'semua' ||
+    shop.catalogQuery.trim() !== '' ||
+    shop.catalogSortKey !== 'relevan'
   );
 
   let resultsTitle = $derived(
@@ -145,8 +143,8 @@
 
   function resetProductFilters() {
     shop.activeCategory = 'semua';
-    query = '';
-    sortKey = 'relevan';
+    shop.catalogQuery = '';
+    shop.catalogSortKey = 'relevan';
   }
 
   function productImage(product: (typeof PRODUCTS)[number]) {
@@ -350,7 +348,7 @@
             </span>
             <input
               type="search"
-              bind:value={query}
+              bind:value={shop.catalogQuery}
               placeholder="Cari kemeja, tunik, tas…"
               class="w-full rounded-full border border-light-outline-variant bg-light-surface-container-lowest py-3 pl-12 pr-4 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary/25"
             />
@@ -358,7 +356,7 @@
           <label class="relative shrink-0">
             <span class="sr-only">Urutkan produk</span>
             <select
-              bind:value={sortKey}
+              bind:value={shop.catalogSortKey}
               class="h-12 w-[148px] cursor-pointer appearance-none rounded-full border border-light-outline-variant bg-light-surface-container-lowest py-3 pl-4 pr-10 font-label text-label-md text-light-on-surface focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary/25 md:w-auto"
             >
               <option class="text-light-on-surface" value="relevan">Relevan</option>
@@ -488,8 +486,8 @@
             Produk tidak ditemukan
           </h3>
           <p class="mx-auto mt-2 max-w-sm font-body text-body-md text-light-on-surface-variant">
-            {query.trim()
-              ? `Tidak ada hasil untuk "${query.trim()}". Coba kata kunci lain atau hapus filter.`
+            {shop.catalogQuery.trim()
+              ? `Tidak ada hasil untuk "${shop.catalogQuery.trim()}". Coba kata kunci lain atau hapus filter.`
               : 'Belum ada produk untuk pilihan ini. Coba kategori lain.'}
           </p>
           <button

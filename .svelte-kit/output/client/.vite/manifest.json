@@ -1,6 +1,6 @@
 {
   ".svelte-kit/generated/build/client-optimized/app.js": {
-    "file": "_app/immutable/entry/app.BwfZW-4_.js",
+    "file": "_app/immutable/entry/app.DjsXoX0E.js",
     "name": "entry/app",
     "src": ".svelte-kit/generated/build/client-optimized/app.js",
     "isEntry": true,
@@ -19,14 +19,14 @@
     ]
   },
   ".svelte-kit/generated/build/client-optimized/nodes/0.js": {
-    "file": "_app/immutable/nodes/0.CNm77U7R.js",
+    "file": "_app/immutable/nodes/0.IY5gkgnv.js",
     "name": "nodes/0",
     "src": ".svelte-kit/generated/build/client-optimized/nodes/0.js",
     "isEntry": true,
     "imports": [
       "_D16XNsjp.js",
       "_BxVGMpWK.js",
-      "_DLZW8ON2.js",
+      "_MWKU_bHe.js",
       "_Uuyg4LbL.js",
       "_B0_YAVeN.js"
     ],
@@ -46,22 +46,22 @@
     ]
   },
   ".svelte-kit/generated/build/client-optimized/nodes/2.js": {
-    "file": "_app/immutable/nodes/2.CjE5ATDX.js",
+    "file": "_app/immutable/nodes/2.DrK97USL.js",
     "name": "nodes/2",
     "src": ".svelte-kit/generated/build/client-optimized/nodes/2.js",
     "isEntry": true,
     "imports": [
       "_D16XNsjp.js",
       "_Uuyg4LbL.js",
-      "_LoVOSx0I.js",
-      "_DLZW8ON2.js"
+      "_ClMZgylC.js",
+      "_MWKU_bHe.js"
     ],
     "css": [
       "_app/immutable/assets/2.OvNWEaJs.css"
     ]
   },
   ".svelte-kit/generated/build/client-optimized/nodes/3.js": {
-    "file": "_app/immutable/nodes/3.CnerAxAT.js",
+    "file": "_app/immutable/nodes/3.B2a9RW2Q.js",
     "name": "nodes/3",
     "src": ".svelte-kit/generated/build/client-optimized/nodes/3.js",
     "isEntry": true,
@@ -69,11 +69,11 @@
       "_D16XNsjp.js",
       "_EH8O14wK.js",
       "_Uuyg4LbL.js",
-      "_DLZW8ON2.js"
+      "_MWKU_bHe.js"
     ]
   },
   ".svelte-kit/generated/build/client-optimized/nodes/4.js": {
-    "file": "_app/immutable/nodes/4.FvKY1Q3w.js",
+    "file": "_app/immutable/nodes/4.DbJyhxfX.js",
     "name": "nodes/4",
     "src": ".svelte-kit/generated/build/client-optimized/nodes/4.js",
     "isEntry": true,
@@ -81,12 +81,12 @@
       "_D16XNsjp.js",
       "_EH8O14wK.js",
       "_Uuyg4LbL.js",
-      "_LoVOSx0I.js",
-      "_DLZW8ON2.js"
+      "_ClMZgylC.js",
+      "_MWKU_bHe.js"
     ]
   },
   ".svelte-kit/generated/build/client-optimized/nodes/5.js": {
-    "file": "_app/immutable/nodes/5.CtJ_CQp-.js",
+    "file": "_app/immutable/nodes/5.Bzx6opRo.js",
     "name": "nodes/5",
     "src": ".svelte-kit/generated/build/client-optimized/nodes/5.js",
     "isEntry": true,
@@ -94,11 +94,11 @@
       "_D16XNsjp.js",
       "_BxVGMpWK.js",
       "_EH8O14wK.js",
-      "_DLZW8ON2.js"
+      "_MWKU_bHe.js"
     ]
   },
   ".svelte-kit/generated/build/client-optimized/nodes/6.js": {
-    "file": "_app/immutable/nodes/6.CSLxUz13.js",
+    "file": "_app/immutable/nodes/6.BQlQ3UxL.js",
     "name": "nodes/6",
     "src": ".svelte-kit/generated/build/client-optimized/nodes/6.js",
     "isEntry": true,
@@ -109,8 +109,8 @@
       "_DdBMbcNk.js",
       "_EH8O14wK.js",
       "_Uuyg4LbL.js",
-      "_LoVOSx0I.js",
-      "_DLZW8ON2.js"
+      "_ClMZgylC.js",
+      "_MWKU_bHe.js"
     ]
   },
   ".svelte-kit/generated/build/shared/error-template.js": {
@@ -135,18 +135,23 @@
       "_DQ1fCsqd.js"
     ]
   },
+  "_ClMZgylC.js": {
+    "file": "_app/immutable/chunks/ClMZgylC.js",
+    "name": "StoreHeader",
+    "imports": [
+      "_D16XNsjp.js",
+      "_BxVGMpWK.js",
+      "_DQ1fCsqd.js",
+      "_MWKU_bHe.js",
+      "_B0_YAVeN.js",
+      "_DdBMbcNk.js"
+    ]
+  },
   "_D16XNsjp.js": {
     "file": "_app/immutable/chunks/D16XNsjp.js",
     "name": "env",
     "imports": [
       "node_modules/@sveltejs/kit/src/runtime/client/payload.js"
-    ]
-  },
-  "_DLZW8ON2.js": {
-    "file": "_app/immutable/chunks/DLZW8ON2.js",
-    "name": "shop.svelte",
-    "imports": [
-      "_D16XNsjp.js"
     ]
   },
   "_DQ1fCsqd.js": {
@@ -175,16 +180,11 @@
       "_D16XNsjp.js"
     ]
   },
-  "_LoVOSx0I.js": {
-    "file": "_app/immutable/chunks/LoVOSx0I.js",
-    "name": "StoreHeader",
+  "_MWKU_bHe.js": {
+    "file": "_app/immutable/chunks/MWKU_bHe.js",
+    "name": "shop.svelte",
     "imports": [
-      "_D16XNsjp.js",
-      "_BxVGMpWK.js",
-      "_DQ1fCsqd.js",
-      "_DLZW8ON2.js",
-      "_B0_YAVeN.js",
-      "_DdBMbcNk.js"
+      "_D16XNsjp.js"
     ]
   },
   "_Uuyg4LbL.js": {

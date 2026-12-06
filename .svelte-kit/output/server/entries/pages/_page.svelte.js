@@ -7,8 +7,6 @@ function _page($$renderer, $$props) {
 	$$renderer.component(($$renderer) => {
 		const PROMO_CODE = "LOKALHEMAT15";
 		let activeHeroIndex = 0;
-		let query = "";
-		let sortKey = "relevan";
 		let wishlist = [];
 		const heroSlides = [
 			{
@@ -62,11 +60,16 @@ function _page($$renderer, $$props) {
 		let activeHero = derived(() => heroSlides[activeHeroIndex]);
 		let visibleProducts = derived(() => {
 			let products = shop.activeCategory === "semua" ? [...PRODUCTS] : PRODUCTS.filter((product) => product.category === shop.activeCategory);
-			const q = query.trim().toLowerCase();
+			const q = shop.catalogQuery.trim().toLowerCase();
 			if (q) products = products.filter((product) => `${product.name} ${product.subtitle}`.toLowerCase().includes(q));
+			if (shop.catalogSortKey === "terlaris") products.sort((a, b) => {
+				return Number(b.badge === "Terlaris") - Number(a.badge === "Terlaris") || b.reviewCount - a.reviewCount;
+			});
+			else if (shop.catalogSortKey === "termurah") products.sort((a, b) => a.price - b.price);
+			else if (shop.catalogSortKey === "termahal") products.sort((a, b) => b.price - a.price);
 			return products;
 		});
-		let hasActiveFilters = derived(() => shop.activeCategory !== "semua" || query.trim() !== "" || false);
+		let hasActiveFilters = derived(() => shop.activeCategory !== "semua" || shop.catalogQuery.trim() !== "" || shop.catalogSortKey !== "relevan");
 		let resultsTitle = derived(() => shop.activeCategory !== "semua" ? CATEGORY_FILTERS.find((category) => category.id === shop.activeCategory)?.label : "Produk rekomendasi");
 		function productImage(product) {
 			return product.image ?? "/two.png";
@@ -114,9 +117,9 @@ function _page($$renderer, $$props) {
 			alt: "",
 			className: "absolute inset-0 z-0 h-full w-full object-cover object-[center_40%] transition-transform duration-surface-enter group-hover:scale-105"
 		});
-		$$renderer.push(`<!----> <span class="absolute inset-0 z-0 bg-gradient-to-t from-black/85 via-black/35 to-black/10" aria-hidden="true"></span> <span class="relative z-10 mt-auto flex flex-col gap-1"><span class="font-title text-title-md font-bold md:text-headline-md">Bingung ukuran?</span> <span class="font-label text-label-md text-white/90">Tanya penjahit Bandung</span></span></button></div></section> <section id="katalog" class="mx-auto max-w-7xl scroll-mt-16 px-4 pb-10 pt-10 md:px-page-margin md:pb-14 md:pt-14"><h2 class="font-headline text-headline-lg-mobile font-extrabold tracking-tight text-light-on-surface md:text-headline-lg">Jelajahi koleksi</h2> <div class="sticky top-0 z-20 -mx-4 mt-4 flex flex-col gap-3 bg-light-surface/90 px-4 py-3 backdrop-blur md:-mx-page-margin md:px-page-margin"><div class="flex gap-2"><label class="relative min-w-0 flex-1"><span class="sr-only">Cari produk</span> <span class="material-symbols-outlined pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-light-on-surface-variant" aria-hidden="true">search</span> <input type="search"${attr("value", query)} placeholder="Cari kemeja, tunik, tas…" class="w-full rounded-full border border-light-outline-variant bg-light-surface-container-lowest py-3 pl-12 pr-4 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary/25"/></label> <label class="relative shrink-0"><span class="sr-only">Urutkan produk</span> `);
+		$$renderer.push(`<!----> <span class="absolute inset-0 z-0 bg-gradient-to-t from-black/85 via-black/35 to-black/10" aria-hidden="true"></span> <span class="relative z-10 mt-auto flex flex-col gap-1"><span class="font-title text-title-md font-bold md:text-headline-md">Bingung ukuran?</span> <span class="font-label text-label-md text-white/90">Tanya penjahit Bandung</span></span></button></div></section> <section id="katalog" class="mx-auto max-w-7xl scroll-mt-16 px-4 pb-10 pt-10 md:px-page-margin md:pb-14 md:pt-14"><h2 class="font-headline text-headline-lg-mobile font-extrabold tracking-tight text-light-on-surface md:text-headline-lg">Jelajahi koleksi</h2> <div class="sticky top-0 z-20 -mx-4 mt-4 flex flex-col gap-3 bg-light-surface/90 px-4 py-3 backdrop-blur md:-mx-page-margin md:px-page-margin"><div class="flex gap-2"><label class="relative min-w-0 flex-1"><span class="sr-only">Cari produk</span> <span class="material-symbols-outlined pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-light-on-surface-variant" aria-hidden="true">search</span> <input type="search"${attr("value", shop.catalogQuery)} placeholder="Cari kemeja, tunik, tas…" class="w-full rounded-full border border-light-outline-variant bg-light-surface-container-lowest py-3 pl-12 pr-4 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary/25"/></label> <label class="relative shrink-0"><span class="sr-only">Urutkan produk</span> `);
 		$$renderer.select({
-			value: sortKey,
+			value: shop.catalogSortKey,
 			class: "h-12 w-[148px] cursor-pointer appearance-none rounded-full border border-light-outline-variant bg-light-surface-container-lowest py-3 pl-4 pr-10 font-label text-label-md text-light-on-surface focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary/25 md:w-auto"
 		}, ($$renderer) => {
 			$$renderer.option({
@@ -173,7 +176,7 @@ function _page($$renderer, $$props) {
 				$$renderer.push(`<!--]--> <button type="button"${attr("aria-pressed", liked)}${attr("aria-label", liked ? `Hapus ${product.name} dari favorit` : `Simpan ${product.name} ke favorit`)} class="absolute bottom-2.5 right-2.5 z-10 inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-white/90 text-light-on-surface shadow-sm backdrop-blur transition-transform active:scale-90"><span${attr_class(`material-symbols-outlined text-[22px] ${liked ? "text-light-primary" : ""}`, "svelte-1uha8ag")}${attr_style(`font-variation-settings: 'FILL' ${liked ? 1 : 0}`)} aria-hidden="true">favorite</span></button></div> <div class="flex flex-col gap-0.5 px-1"><h4 class="font-title text-title-md font-bold leading-snug text-light-on-surface"><a${attr("href", `/produk/${product.slug}`)} class="after:absolute after:inset-0 after:content-[''] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-light-primary">${escape_html(product.name)}</a></h4> <p class="line-clamp-1 font-body text-body-md text-light-on-surface-variant">${escape_html(product.subtitle)}</p> <span class="pt-1 font-mono text-mono-md font-bold tabular-nums text-light-on-surface">${escape_html(formatRupiah(product.price))}</span></div></article>`);
 			}
 			$$renderer.push(`<!--]--></div>`);
-		} else $$renderer.push(`<!--[-1--><div class="rounded-3xl border border-dashed border-light-outline-variant bg-light-surface-container-lowest px-6 py-12 text-center"><span class="material-symbols-outlined text-[40px] text-light-on-surface-variant" aria-hidden="true">search_off</span> <h3 class="mt-2 font-title text-title-lg font-bold text-light-on-surface">Produk tidak ditemukan</h3> <p class="mx-auto mt-2 max-w-sm font-body text-body-md text-light-on-surface-variant">${escape_html((query.trim(), "Belum ada produk untuk pilihan ini. Coba kategori lain."))}</p> <button type="button" class="mt-5 cursor-pointer rounded-full bg-light-primary px-5 py-3 font-label text-label-md text-light-on-primary transition-transform active:scale-95">Tampilkan semua produk</button></div>`);
+		} else $$renderer.push(`<!--[-1--><div class="rounded-3xl border border-dashed border-light-outline-variant bg-light-surface-container-lowest px-6 py-12 text-center"><span class="material-symbols-outlined text-[40px] text-light-on-surface-variant" aria-hidden="true">search_off</span> <h3 class="mt-2 font-title text-title-lg font-bold text-light-on-surface">Produk tidak ditemukan</h3> <p class="mx-auto mt-2 max-w-sm font-body text-body-md text-light-on-surface-variant">${escape_html(shop.catalogQuery.trim() ? `Tidak ada hasil untuk "${shop.catalogQuery.trim()}". Coba kata kunci lain atau hapus filter.` : "Belum ada produk untuk pilihan ini. Coba kategori lain.")}</p> <button type="button" class="mt-5 cursor-pointer rounded-full bg-light-primary px-5 py-3 font-label text-label-md text-light-on-primary transition-transform active:scale-95">Tampilkan semua produk</button></div>`);
 		$$renderer.push(`<!--]--></section> <section id="cerita-umkm" class="mx-auto max-w-7xl scroll-mt-16 px-4 pb-12 md:px-page-margin md:pb-16"><div class="grid grid-cols-1 overflow-hidden rounded-[28px] bg-light-on-surface text-white lg:grid-cols-12"><div class="lg:col-span-6">`);
 		SafeImage($$renderer, {
 			src: "/three.png",
