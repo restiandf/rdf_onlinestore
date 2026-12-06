@@ -70,11 +70,11 @@
             {#if product}
               {@const lineTotal = product.price * item.quantity}
               <article
-                class="rounded-[20px] shadow-[0_6px_24px_rgba(0,0,0,0.05)] bg-light-surface-container-lowest p-5 flex flex-col sm:flex-row gap-gutter-md items-start sm:items-center"
+                class="rounded-[20px] shadow-[0_6px_24px_rgba(0,0,0,0.05)] bg-light-surface-container-lowest p-5 flex flex-row gap-gutter-md items-start sm:items-center"
               >
                 <a
                   href={`/produk/${product.slug}`}
-                  class="w-24 h-28 rounded-md overflow-hidden bg-light-surface-container-low shrink-0"
+                  class="w-20 h-24 sm:w-24 sm:h-28 rounded-md overflow-hidden bg-light-surface-container-low shrink-0"
                 >
                   <SafeImage
                     src="/two.png"
@@ -82,11 +82,11 @@
                     className="w-full h-full object-cover"
                   />
                 </a>
-                <div class="flex-1 flex flex-col gap-1 w-full">
+                <div class="min-w-0 flex-1 flex flex-col gap-1">
                   <div class="flex items-start justify-between gap-2">
                     <a
                       href={`/produk/${product.slug}`}
-                      class="font-title text-title-md text-light-on-surface hover:text-light-primary text-left"
+                      class="min-w-0 break-words font-title text-title-md text-light-on-surface hover:text-light-primary text-left"
                     >
                       {product.name}
                     </a>
@@ -94,7 +94,7 @@
                       type="button"
                       aria-label={`Hapus ${product.name}`}
                       onclick={() => shop.removeCartItem(item.id)}
-                      class="inline-flex items-center justify-center w-9 h-9 rounded-full text-light-on-surface-variant hover:text-light-error hover:bg-light-surface-container-low transition-colors duration-state-change cursor-pointer"
+                      class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-light-on-surface-variant hover:text-light-error hover:bg-light-surface-container-low transition-colors duration-state-change cursor-pointer"
                     >
                       <span class="material-symbols-outlined text-title-md" aria-hidden="true">
                         delete
@@ -104,7 +104,7 @@
                   <p class="font-body text-body-md text-light-on-surface-variant">
                     Warna: {item.color} · Ukuran: {item.size}
                   </p>
-                  <div class="flex items-center justify-between pt-3">
+                  <div class="flex flex-wrap items-center justify-between gap-2 pt-3">
                     <div class="inline-flex items-center border border-light-outline-variant rounded-full bg-light-surface-container-lowest h-9 px-1">
                       <button
                         type="button"
