@@ -222,25 +222,25 @@
         <!-- Product Details Card -->
         <div class="rounded-xl bg-light-surface-container-low p-3.5 grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div class="flex items-start gap-3">
-            <span class="material-symbols-outlined text-light-primary text-title-lg" aria-hidden="true">
+            <span class="material-symbols-outlined shrink-0 text-light-primary text-title-lg" aria-hidden="true">
               checkroom
             </span>
-            <div>
+            <div class="min-w-0">
               <h3 class="font-label text-label-md text-light-on-surface">Bahan &amp; Perawatan</h3>
-              <p class="font-body text-label-md leading-4 text-light-on-surface-variant line-clamp-2">
+              <p class="font-body text-label-md leading-4 text-light-on-surface-variant">
                 {product.materialCare}
               </p>
             </div>
           </div>
           <div class="flex items-start gap-3">
-            <span class="material-symbols-outlined text-light-primary text-title-lg" aria-hidden="true">
+            <span class="material-symbols-outlined shrink-0 text-light-primary text-title-lg" aria-hidden="true">
               local_shipping
             </span>
-            <div>
+            <div class="min-w-0">
               <h3 class="font-label text-label-md text-light-on-surface">
                 Pengiriman dari Bandung
               </h3>
-              <p class="font-body text-label-md leading-4 text-light-on-surface-variant line-clamp-2">
+              <p class="font-body text-label-md leading-4 text-light-on-surface-variant">
                 {product.shippingNote}
               </p>
             </div>
