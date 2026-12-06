@@ -1,0 +1,6 @@
+{
+  "name": "SandangKita",
+  "description": "Fashion UMKM Lokal Modern — Toko busana harian lokal dari mitra penjahit Bandung dan Solo.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,78 @@
+export type ProductCategory = 'semua' | 'atasan' | 'tunik' | 'bawahan' | 'outer';
+
+export interface ProductColor {
+  name: string;
+  swatchClass: string;
+}
+
+export interface Product {
+  id: string;
+  slug: string;
+  name: string;
+  category: Exclude<ProductCategory, 'semua'>;
+  categoryLabel: string;
+  badge: string;
+  badgeAccent?: boolean;
+  subtitle: string;
+  price: number;
+  rating: number;
+  reviewCount: number;
+  description: string;
+  materialCare: string;
+  shippingNote: string;
+  sizes: string[];
+  colors: ProductColor[];
+  images: {
+    src: string;
+    alt: string;
+  }[];
+}
+
+export interface CartItem {
+  id: string;
+  productId: string;
+  color: string;
+  size: string;
+  quantity: number;
+}
+
+export interface CourierOption {
+  id: 'jne' | 'sicepat';
+  name: string;
+  price: number;
+  estimate: string;
+}
+
+export type PaymentMethod = 'qris' | 'va';
+
+export interface UserAccount {
+  name: string;
+  email: string;
+  phone?: string;
+}
+
+export interface OrderRecord {
+  orderNumber: string;
+  createdAt: string;
+  recipientName: string;
+  whatsapp: string;
+  address: string;
+  city: string;
+  postalCode: string;
+  courier: CourierOption;
+  paymentMethod: PaymentMethod;
+  items: Array<{
+    productId: string;
+    name: string;
+    color: string;
+    size: string;
+    quantity: number;
+    unitPrice: number;
+    image: string;
+  }>;
+  subtotal: number;
+  discount: number;
+  promoCode: string | null;
+  shippingCost: number;
+  total: number;
+}

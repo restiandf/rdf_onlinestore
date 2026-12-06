@@ -1,0 +1,325 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Keranjang Belanja — SandangKita</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="b4a51a73e010f1bb===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#BF4800',
+        'success': '#1F6E43',
+        'on-success': '#FFFFFF',
+        'light-primary': '#0066CC',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0055B3',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#BF4800',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFF0E6',
+        'light-on-secondary-container': '#7A2E00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F5F5F7',
+        'light-on-background': '#1D1D1F',
+        'light-surface': '#F5F5F7',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F5F7',
+        'light-surface-container': '#E8E8ED',
+        'light-surface-container-high': '#DFDFE5',
+        'light-on-surface': '#1D1D1F',
+        'light-on-surface-variant': '#6E6E73',
+        'light-outline': '#86868B',
+        'light-outline-variant': '#D2D2D7',
+        'dark-primary': '#2997FF',
+        'dark-on-primary': '#001D3D',
+        'dark-primary-container': '#0055B3',
+        'dark-on-primary-container': '#D7E3FF',
+        'dark-secondary': '#FF8A47',
+        'dark-on-secondary': '#4A1800',
+        'dark-secondary-container': '#7A2E00',
+        'dark-on-secondary-container': '#FFDCC7',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#000000',
+        'dark-on-background': '#F5F5F7',
+        'dark-surface': '#161617',
+        'dark-surface-container-lowest': '#1D1D1F',
+        'dark-surface-container-low': '#242426',
+        'dark-surface-container': '#2C2C2E',
+        'dark-surface-container-high': '#3A3A3C',
+        'dark-on-surface': '#F5F5F7',
+        'dark-on-surface-variant': '#A1A1A6',
+        'dark-outline': '#6E6E73',
+        'dark-outline-variant': '#424245',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '18px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-1.2px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '25px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Apple Store-style Minimal Header -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-page-margin h-14 flex items-center justify-between gap-gutter-lg">
+        <a href="../halaman-depan/HalamanDepan.html" class="flex items-center gap-2 shrink-0">
+          <span class="w-7 h-7 rounded-full bg-light-on-surface text-light-surface-container-lowest flex items-center justify-center font-display text-label-lg">S</span>
+          <span class="font-headline text-title-lg text-light-on-surface tracking-tight" data-design-text-token="title-lg">SandangKita</span>
+        </a>
+
+        <nav aria-label="Navigasi utama" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="../halaman-depan/HalamanDepan.html" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface py-1 transition-colors duration-state-change" data-design-text-token="label-md">Koleksi</a>
+          <a href="../halaman-depan/HalamanDepan.html#katalog" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface py-1 transition-colors duration-state-change" data-design-text-token="label-md">Atasan</a>
+          <a href="../halaman-depan/HalamanDepan.html#katalog" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface py-1 transition-colors duration-state-change" data-design-text-token="label-md">Bawahan</a>
+          <a href="../halaman-depan/HalamanDepan.html#katalog" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface py-1 transition-colors duration-state-change" data-design-text-token="label-md">Outerwear</a>
+          <a href="../halaman-depan/HalamanDepan.html#cerita-umkm" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface py-1 transition-colors duration-state-change" data-design-text-token="label-md">Tentang Kami</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Cari produk" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">search</span>
+          </button>
+
+          <a href="../login/MasukAkun.html" aria-label="Masuk ke akun" class="inline-flex items-center gap-1.5 px-3.5 h-9 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-md hover:bg-light-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+            <span class="hidden sm:inline" data-design-text-token="label-md">Masuk</span>
+          </a>
+
+          <a href="../keranjang/KeranjangBelanja.html" aria-label="Buka keranjang belanja" class="inline-flex items-center gap-2 px-4 h-9 rounded-full bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>
+            <span data-design-text-token="label-md">Keranjang</span>
+            <span class="px-1.5 py-0.5 rounded-full bg-light-secondary text-light-on-secondary font-mono text-label-md tabular-nums" data-design-text-token="label-md">2</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-page-margin py-10 flex flex-col gap-gutter-xl">
+      <div class="flex items-center justify-between pb-2">
+        <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">
+          Keranjang Belanja
+        </h1>
+        <span class="font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">2 item dipilih</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+        <!-- Left: Cart Items List -->
+        <div class="lg:col-span-8 flex flex-col gap-gutter-md">
+          <!-- Item 1 -->
+          <article class="rounded-lg shadow-sm bg-light-surface-container-lowest p-5 flex flex-col sm:flex-row gap-gutter-md items-start sm:items-center">
+            <a href="../detail-produk/DetailProduk.html" class="w-24 h-28 rounded-md overflow-hidden bg-light-surface-container-low shrink-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrA0TL8M3uoB-DrhDgMwUAE3j2ZW0prizF3EEGp_Y-ek8ULVbtsR1-2ubfEXSNMT3KqBDxrofyEjCmKQ0g7kixYy_l9KsvbtS66jdB_Hsqj8m7btd7g_vAHddxAur_JknYyh8jaOIRbuG4KbJGLF1j_ci7SV6v2byTNBc52uIwxMmGh2xxdB_F_z4hXey28jkhbnOX2BcFGxxsf8r5BEWeVJ06QOS_9xcvEp_P6qRCSOS0cWazYcalGwOYF2" alt="Kemeja Linen Pesisir" class="w-full h-full object-cover" data-stitch-original-src="e05e92cac76c22b1===../../images/prod_kemeja_linen.jpg">
+            </a>
+            <div class="flex-1 flex flex-col gap-1">
+              <div class="flex items-start justify-between gap-2">
+                <a href="../detail-produk/DetailProduk.html" class="font-title text-title-md text-light-on-surface hover:text-light-primary" data-design-text-token="title-md">
+                  Kemeja Linen Pesisir
+                </a>
+                <button data-component-id="button-icon-ghost" data-component-type="button" data-component-variant="tertiary" type="button" aria-label="Hapus Kemeja Linen Pesisir" class="inline-flex items-center justify-center w-9 h-9 rounded-full text-light-on-surface-variant hover:text-light-error hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+                </button>
+              </div>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Warna: Biru Indigo · Ukuran: M</p>
+              <div class="flex items-center justify-between pt-3">
+                <div class="inline-flex items-center border border-light-outline-variant rounded-full bg-light-surface-container-lowest h-9 px-1">
+                  <button type="button" aria-label="Kurangi jumlah" class="w-7 h-7 flex items-center justify-center text-light-on-surface hover:bg-light-surface-container-low rounded-full">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">remove</span>
+                  </button>
+                  <span class="w-8 text-center font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">1</span>
+                  <button type="button" aria-label="Tambah jumlah" class="w-7 h-7 flex items-center justify-center text-light-on-surface hover:bg-light-surface-container-low rounded-full">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">add</span>
+                  </button>
+                </div>
+                <span class="font-mono text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">Rp 249.000</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Item 2 -->
+          <article class="rounded-lg shadow-sm bg-light-surface-container-lowest p-5 flex flex-col sm:flex-row gap-gutter-md items-start sm:items-center">
+            <a href="../detail-produk/DetailProduk.html" class="w-24 h-28 rounded-md overflow-hidden bg-light-surface-container-low shrink-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrC30shEKrqvntMxrH_RQnl8OpIuxYT0MVynHUN0m-8tQv_0gHG0QsXveGymZRjEKMeEZOSMJMeXiiw2yXRtO6eRPI3NYghJ6CZduynMwqIORk6NevFmcK6-TPwMcxxiwqBuEfGBW9GC8HsOOcXsF0EJcIdaw_6kGGSmBVTfOIJQqZiOkGAqV7zqH1U0rxyAFc1BVMXoh8-DEWKwZwTl1SI1WLHkd-zPrHgy6XvSTMDkDzWl--k_dofAeanu" alt="Celana Kulot Katun" class="w-full h-full object-cover" data-stitch-original-src="f718743631117e10===../../images/prod_celana_kulot.jpg">
+            </a>
+            <div class="flex-1 flex flex-col gap-1">
+              <div class="flex items-start justify-between gap-2">
+                <a href="../detail-produk/DetailProduk.html" class="font-title text-title-md text-light-on-surface hover:text-light-primary" data-design-text-token="title-md">
+                  Celana Kulot Katun
+                </a>
+                <button data-component-id="button-icon-ghost" data-component-type="button" data-component-variant="tertiary" type="button" aria-label="Hapus Celana Kulot Katun" class="inline-flex items-center justify-center w-9 h-9 rounded-full text-light-on-surface-variant hover:text-light-error hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+                </button>
+              </div>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Warna: Krem Oat · Ukuran: L</p>
+              <div class="flex items-center justify-between pt-3">
+                <div class="inline-flex items-center border border-light-outline-variant rounded-full bg-light-surface-container-lowest h-9 px-1">
+                  <button type="button" aria-label="Kurangi jumlah" class="w-7 h-7 flex items-center justify-center text-light-on-surface hover:bg-light-surface-container-low rounded-full">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">remove</span>
+                  </button>
+                  <span class="w-8 text-center font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">1</span>
+                  <button type="button" aria-label="Tambah jumlah" class="w-7 h-7 flex items-center justify-center text-light-on-surface hover:bg-light-surface-container-low rounded-full">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">add</span>
+                  </button>
+                </div>
+                <span class="font-mono text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">Rp 219.000</span>
+              </div>
+            </div>
+          </article>
+
+          <a href="../halaman-depan/HalamanDepan.html#katalog" class="inline-flex items-center gap-2 font-label text-label-lg text-light-primary hover:underline pt-2 w-fit">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-lg">Lanjut Belanja Produk Lain</span>
+          </a>
+        </div>
+
+        <!-- Right: Summary Card -->
+        <aside data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="lg:col-span-4 rounded-lg shadow-sm bg-light-surface-container-lowest p-6 flex flex-col gap-gutter-lg">
+          <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Ringkasan Belanja</h2>
+
+          <!-- Promo Code -->
+          <div class="flex flex-col gap-2">
+            <label for="promo-code" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Kode Promo</label>
+            <div class="flex gap-2">
+              <input id="promo-code" type="text" placeholder="Masukkan kode" class="flex-1 rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <button type="button" class="px-4 py-2 rounded-full bg-light-surface-container-low font-label text-label-md text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Pakai</span>
+              </button>
+            </div>
+            <div class="pt-1">
+              <span data-component-id="chip-input" data-component-type="chip" data-component-variant="input" class="inline-flex items-center gap-2 pl-3 pr-2 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md">
+                <span data-design-text-token="label-md">LOKALHEMAT15 (-Rp 45.000)</span>
+                <button type="button" aria-label="Hapus promo LOKALHEMAT15" class="inline-flex items-center justify-center rounded-full hover:opacity-75">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span>
+                </button>
+              </span>
+            </div>
+          </div>
+
+          <div class="h-px bg-light-outline-variant"></div>
+
+          <div class="flex flex-col gap-3">
+            <div class="flex items-center justify-between font-body text-body-md text-light-on-surface-variant">
+              <span data-design-text-token="body-md">Subtotal (2 item)</span>
+              <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">Rp 468.000</span>
+            </div>
+            <div class="flex items-center justify-between font-body text-body-md text-success">
+              <span data-design-text-token="body-md">Diskon Promo</span>
+              <span class="font-mono text-mono-md tabular-nums" data-design-text-token="mono-md">-Rp 45.000</span>
+            </div>
+            <div class="flex items-center justify-between font-body text-body-md text-light-on-surface-variant">
+              <span data-design-text-token="body-md">Estimasi Ongkir</span>
+              <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">Rp 12.000</span>
+            </div>
+          </div>
+
+          <div class="h-px bg-light-outline-variant"></div>
+
+          <div class="flex items-center justify-between">
+            <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Total Belanja</span>
+            <span class="font-mono text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">Rp 435.000</span>
+          </div>
+
+          <a href="../checkout/Checkout.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Lanjut ke Pembayaran</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </a>
+        </aside>
+      </div>
+    </main>
+
+    <!-- Shared Store Footer -->
+    <footer class="bg-light-surface-container-lowest border-t border-light-outline-variant mt-12">
+      <div class="max-w-7xl mx-auto px-page-margin py-12 grid grid-cols-1 md:grid-cols-4 gap-gutter-xl">
+        <div class="flex flex-col gap-2">
+          <span class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">SandangKita</span>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+            Busana harian lokal yang rapi, adem, dan tahan lama. Bandung, Indonesia.
+          </p>
+        </div>
+        <div class="flex flex-col gap-2">
+          <h3 class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Belanja</h3>
+          <a href="../halaman-depan/HalamanDepan.html#katalog" class="font-body text-body-md text-light-on-surface-variant hover:text-light-primary" data-design-text-token="body-md">Semua Koleksi</a>
+          <a href="../halaman-depan/HalamanDepan.html#katalog" class="font-body text-body-md text-light-on-surface-variant hover:text-light-primary" data-design-text-token="body-md">Kemeja &amp; Tunik</a>
+          <a href="../halaman-depan/HalamanDepan.html#katalog" class="font-body text-body-md text-light-on-surface-variant hover:text-light-primary" data-design-text-token="body-md">Celana &amp; Outerwear</a>
+        </div>
+        <div class="flex flex-col gap-2">
+          <h3 class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Bantuan</h3>
+          <a href="../keranjang/KeranjangBelanja.html" class="font-body text-body-md text-light-on-surface-variant hover:text-light-primary" data-design-text-token="body-md">Cek Keranjang</a>
+          <a href="../halaman-depan/HalamanDepan.html#cerita-umkm" class="font-body text-body-md text-light-on-surface-variant hover:text-light-primary" data-design-text-token="body-md">Panduan Ukuran</a>
+          <a href="../halaman-depan/HalamanDepan.html#cerita-umkm" class="font-body text-body-md text-light-on-surface-variant hover:text-light-primary" data-design-text-token="body-md">Tukar &amp; Pengembalian</a>
+        </div>
+        <div class="flex flex-col gap-2">
+          <h3 class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Kontak</h3>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">halo@sandangkita.id</p>
+          <p class="font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">WhatsApp: 0812-2345-6789</p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+
+</body></html>

@@ -1,0 +1,18 @@
+{
+	"/": [
+		"src/routes/+layout.ts",
+		"src/routes/+layout.ts"
+	],
+	"/checkout": [
+		"src/routes/+layout.ts"
+	],
+	"/keranjang": [
+		"src/routes/+layout.ts"
+	],
+	"/masuk": [
+		"src/routes/+layout.ts"
+	],
+	"/produk/[slug]": [
+		"src/routes/+layout.ts"
+	]
+}
