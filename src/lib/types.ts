@@ -45,10 +45,30 @@ export interface CourierOption {
 
 export type PaymentMethod = 'qris' | 'va';
 
+export type OrderStatus =
+  | 'menunggu_pembayaran'
+  | 'dibayar'
+  | 'diproses'
+  | 'dikirim'
+  | 'selesai'
+  | 'dibatalkan';
+
+export interface SavedAddress {
+  id: string;
+  label: string;
+  recipientName: string;
+  whatsapp: string;
+  address: string;
+  city: string;
+  postalCode: string;
+  isDefault: boolean;
+}
+
 export interface UserAccount {
   name: string;
   email: string;
   phone?: string;
+  addresses?: SavedAddress[];
 }
 
 export interface OrderRecord {
@@ -61,6 +81,7 @@ export interface OrderRecord {
   postalCode: string;
   courier: CourierOption;
   paymentMethod: PaymentMethod;
+  status: OrderStatus;
   items: Array<{
     productId: string;
     name: string;

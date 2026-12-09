@@ -13,12 +13,12 @@
     e.preventDefault();
     if (!email.trim() || !password.trim()) return;
     shop.loginWithEmail(email, mode === 'register' ? name : undefined);
-    await goto('/buyer/dashboard');
+    await goto('/');
   }
 
   async function handleGoogleLogin() {
     shop.loginWithGoogle();
-    await goto('/buyer/dashboard');
+    await goto('/');
   }
 </script>
 

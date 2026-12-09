@@ -3,15 +3,45 @@
   import SafeImage from '#lib/components/SafeImage.svelte';
   import { COURIERS, PRODUCTS, formatRupiah } from '#lib/data/catalog';
   import { shop } from '#lib/stores/shop.svelte';
-  import type { OrderRecord } from '#lib/types';
+  import type { OrderRecord, SavedAddress } from '#lib/types';
 
-  let name = $state(shop.user?.name ?? 'restiandf');
-  let whatsapp = $state(shop.user?.phone ?? '0812-8899-1122');
-  let address = $state('Jl. Kemang Timur No. 42, Mampang Prapatan');
-  let city = $state('Jakarta Selatan, DKI Jakarta');
-  let postalCode = $state('12730');
+  const savedAddresses = $derived(shop.user?.addresses ?? []);
+  const defaultAddress = $derived(shop.defaultAddress);
+
+  function initialFromAddress(addr: SavedAddress | null) {
+    return {
+      name: addr?.recipientName || shop.user?.name || 'restiandf',
+      whatsapp: addr?.whatsapp || shop.user?.phone || '0812-8899-1122',
+      address: addr?.address || '',
+      city: addr?.city || '',
+      postalCode: addr?.postalCode || '',
+      selectedId: addr?.id ?? null
+    };
+  }
+
+  const bootstrap = initialFromAddress(defaultAddress);
+
+  let name = $state(bootstrap.name);
+  let whatsapp = $state(bootstrap.whatsapp);
+  let address = $state(bootstrap.address);
+  let city = $state(bootstrap.city);
+  let postalCode = $state(bootstrap.postalCode);
+  let selectedAddressId = $state<string | null>(bootstrap.selectedId);
   let formError = $state<string | null>(null);
   let confirmedOrder = $state<OrderRecord | null>(null);
+
+  function applyAddress(addr: SavedAddress) {
+    selectedAddressId = addr.id;
+    name = addr.recipientName;
+    whatsapp = addr.whatsapp;
+    address = addr.address;
+    city = addr.city;
+    postalCode = addr.postalCode;
+  }
+
+  function clearSavedSelection() {
+    selectedAddressId = null;
+  }
 
   function handlePlaceOrder() {
     if (!name.trim() || !whatsapp.trim() || !address.trim() || !city.trim() || !postalCode.trim()) {
@@ -186,15 +216,68 @@
           <div class="lg:col-span-8 flex flex-col gap-gutter-lg">
             <!-- 1. Alamat Pengiriman -->
             <section class="rounded-[20px] shadow-[0_8px_24px_rgba(0,0,0,0.05)] bg-light-surface-container-lowest p-6 flex flex-col gap-gutter-md">
-              <h2 class="font-headline text-headline-md text-light-on-surface">
-                1. Alamat Penerima
-              </h2>
+              <div class="flex flex-wrap items-start justify-between gap-3">
+                <h2 class="font-headline text-headline-md text-light-on-surface">
+                  1. Alamat Penerima
+                </h2>
+                {#if shop.user}
+                  <a
+                    href="/akun?tab=profil"
+                    class="font-label text-label-md text-light-primary hover:underline"
+                  >
+                    Kelola alamat
+                  </a>
+                {/if}
+              </div>
+
+              {#if savedAddresses.length > 0}
+                <div class="flex flex-col gap-2" role="group" aria-label="Alamat tersimpan">
+                  {#each savedAddresses as saved (saved.id)}
+                    {@const selected = selectedAddressId === saved.id}
+                    <button
+                      type="button"
+                      aria-pressed={selected}
+                      onclick={() => applyAddress(saved)}
+                      class={`rounded-xl border p-4 text-left transition-colors ${
+                        selected
+                          ? 'border-light-primary bg-pop-blue-soft/50'
+                          : 'border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low'
+                      }`}
+                    >
+                      <div class="flex items-center gap-2">
+                        <span class="font-title text-title-md font-semibold text-light-on-surface">
+                          {saved.label}
+                        </span>
+                        {#if saved.isDefault}
+                          <span
+                            class="rounded-full bg-pop-blue-soft px-2 py-0.5 font-label text-label-md text-light-primary"
+                          >
+                            Utama
+                          </span>
+                        {/if}
+                      </div>
+                      <p class="mt-1 font-body text-body-md text-light-on-surface-variant">
+                        {saved.recipientName} · {saved.address}, {saved.city} {saved.postalCode}
+                      </p>
+                    </button>
+                  {/each}
+                  <button
+                    type="button"
+                    onclick={clearSavedSelection}
+                    class="self-start font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface"
+                  >
+                    Isi alamat baru
+                  </button>
+                </div>
+              {/if}
+
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
                 <label class="flex flex-col gap-1.5">
                   <span class="font-label text-label-md text-light-on-surface">Nama Lengkap</span>
                   <input
                     type="text"
                     bind:value={name}
+                    oninput={clearSavedSelection}
                     class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none"
                   />
                 </label>
@@ -205,6 +288,7 @@
                     type="tel"
                     inputmode="numeric"
                     bind:value={whatsapp}
+                    oninput={clearSavedSelection}
                     class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none"
                   />
                 </label>
@@ -214,6 +298,7 @@
                 <span class="font-label text-label-md text-light-on-surface">Alamat Lengkap</span>
                 <textarea
                   bind:value={address}
+                  oninput={clearSavedSelection}
                   rows="3"
                   class="w-full min-h-24 resize-y rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none"
                 ></textarea>
@@ -227,6 +312,7 @@
                   <input
                     type="text"
                     bind:value={city}
+                    oninput={clearSavedSelection}
                     class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none"
                   />
                 </label>
@@ -237,6 +323,7 @@
                     type="text"
                     inputmode="numeric"
                     bind:value={postalCode}
+                    oninput={clearSavedSelection}
                     class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none"
                   />
                 </label>

@@ -3,16 +3,17 @@
   import { formatRupiah, resolveProductImage } from '#lib/data/catalog';
   import { shop } from '#lib/stores/shop.svelte';
 
-  const user = $derived(shop.user ?? { name: '', email: '', phone: '' });
+  const user = $derived(shop.user ?? { name: '', email: '', phone: '', addresses: [] });
   const orders = $derived(shop.orderHistory);
   const totalSpent = $derived(orders.reduce((sum, order) => sum + order.total, 0));
   const firstName = $derived(user.name.split(' ')[0] || 'Kak');
   const initial = $derived(user.name.charAt(0).toUpperCase() || 'U');
+  const wishlistCount = $derived(shop.wishlistIds.length);
+  const defaultAddress = $derived(shop.defaultAddress);
+  const pendingOrders = $derived(
+    orders.filter((order) => order.status === 'menunggu_pembayaran').length
+  );
 </script>
-
-<svelte:head>
-  <title>Ringkasan Akun — Ubel</title>
-</svelte:head>
 
 <div class="flex flex-col gap-6 md:gap-8">
   <!-- Color moment utama dashboard -->
@@ -43,22 +44,28 @@
           Halo, {firstName}.
         </h1>
         <p class="mt-1 font-body text-body-md text-white/85">
-          Ringkasan pesanan dan aktivitas belanjamu.
+          Ringkasan pesanan, wishlist, dan alamatmu.
         </p>
       </div>
     </div>
 
-    <div class="relative mt-5">
+    <div class="relative mt-5 flex flex-wrap gap-2">
       <a
         href="/#katalog"
         class="inline-flex items-center justify-center rounded-full bg-white px-4 py-2 font-label text-label-lg text-light-on-surface transition-transform active:scale-95"
       >
         Jelajahi koleksi
       </a>
+      <a
+        href="/akun?tab=wishlist"
+        class="inline-flex items-center justify-center rounded-full bg-white/15 px-4 py-2 font-label text-label-lg text-white ring-1 ring-white/40 transition-transform active:scale-95"
+      >
+        Wishlist ({wishlistCount})
+      </a>
     </div>
   </section>
 
-  <!-- Statistik dengan chip warna, tetap dalam satu card -->
+  <!-- Statistik -->
   <section
     aria-label="Ringkasan akun"
     class="overflow-hidden rounded-[20px] border border-light-outline-variant bg-light-surface-container-lowest"
@@ -78,6 +85,11 @@
         <p class="mt-3 font-headline text-headline-md font-extrabold tabular-nums text-light-on-surface">
           {orders.length}
         </p>
+        {#if pendingOrders > 0}
+          <p class="mt-1 font-body text-label-md text-light-on-surface-variant">
+            {pendingOrders} menunggu pembayaran
+          </p>
+        {/if}
       </div>
 
       <div class="p-5 md:p-6">
@@ -120,6 +132,47 @@
     </div>
   </section>
 
+  <!-- Quick actions -->
+  <section class="grid gap-3 sm:grid-cols-2" aria-label="Aksi cepat">
+    <a
+      href="/akun?tab=wishlist"
+      class="flex items-center gap-3 rounded-[20px] border border-light-outline-variant bg-light-surface-container-lowest p-5 transition-colors hover:bg-light-surface-container-low"
+    >
+      <span
+        class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-pop-blue-soft text-light-primary"
+      >
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">favorite</span>
+      </span>
+      <span class="min-w-0">
+        <span class="block font-title text-title-md font-bold text-light-on-surface">Wishlist</span>
+        <span class="block font-body text-body-md text-light-on-surface-variant">
+          {wishlistCount === 0 ? 'Belum ada favorit' : `${wishlistCount} produk disimpan`}
+        </span>
+      </span>
+    </a>
+
+    <a
+      href="/akun?tab=profil"
+      class="flex items-center gap-3 rounded-[20px] border border-light-outline-variant bg-light-surface-container-lowest p-5 transition-colors hover:bg-light-surface-container-low"
+    >
+      <span
+        class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-pop-blue-mist text-light-primary"
+      >
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">location_on</span>
+      </span>
+      <span class="min-w-0">
+        <span class="block font-title text-title-md font-bold text-light-on-surface">
+          Alamat pengiriman
+        </span>
+        <span class="block truncate font-body text-body-md text-light-on-surface-variant">
+          {defaultAddress
+            ? `${defaultAddress.label} · ${defaultAddress.city}`
+            : 'Tambah alamat utama'}
+        </span>
+      </span>
+    </a>
+  </section>
+
   <section
     class="overflow-hidden rounded-[20px] border border-light-outline-variant bg-light-surface-container-lowest"
   >
@@ -134,7 +187,7 @@
       </div>
       {#if orders.length > 0}
         <a
-          href="/buyer/pesanan"
+          href="/akun?tab=pesanan"
           class="shrink-0 rounded-full px-3 py-2 font-label text-label-md text-light-primary transition-colors hover:bg-pop-blue-soft"
         >
           Lihat semua
@@ -156,7 +209,7 @@
           Mulai belanja untuk melihat riwayat pesananmu di sini.
         </p>
         <a
-          href="/"
+          href="/#katalog"
           class="mt-5 inline-flex items-center justify-center rounded-full bg-light-primary px-5 py-2.5 font-label text-label-lg text-light-on-primary transition-colors hover:bg-light-primary-container"
         >
           Belanja sekarang
@@ -167,7 +220,7 @@
         {#each orders.slice(0, 3) as order (order.orderNumber)}
           <li>
             <a
-              href="/buyer/pesanan"
+              href={`/akun?tab=pesanan&order=${encodeURIComponent(order.orderNumber)}`}
               class="flex flex-col gap-3 p-5 transition-colors hover:bg-light-surface-container-low sm:flex-row sm:items-center sm:justify-between md:p-6"
             >
               <div class="flex min-w-0 items-center gap-3">
@@ -197,7 +250,7 @@
               </div>
 
               <div class="flex flex-wrap items-center justify-between gap-3 sm:justify-end">
-                <OrderStatusBadge method={order.paymentMethod} />
+                <OrderStatusBadge status={order.status} />
                 <p class="font-mono text-mono-md font-bold tabular-nums text-light-on-surface">
                   {formatRupiah(order.total)}
                 </p>

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { onMount } from 'svelte';
   import SafeImage from '#lib/components/SafeImage.svelte';
   import StoreFooter from '#lib/components/StoreFooter.svelte';
   import StoreHeader from '#lib/components/StoreHeader.svelte';
@@ -7,11 +8,19 @@
 
   const PROMO_CODE = 'LOKALHEMAT15';
 
+  const SORT_OPTIONS = [
+    { value: 'relevan', label: 'Relevan' },
+    { value: 'terlaris', label: 'Terlaris' },
+    { value: 'termurah', label: 'Harga terendah' },
+    { value: 'termahal', label: 'Harga tertinggi' }
+  ] as const;
+
   let activeHeroIndex = $state(0);
   let heroPaused = $state(false);
   let codeCopied = $state(false);
-  let wishlist = $state<Array<string | number>>([]);
   let touchStartX = 0;
+  let sortMenuOpen = $state(false);
+  let sortMenuEl: HTMLDivElement | undefined = $state();
 
   const heroSlides = [
     {
@@ -137,10 +146,6 @@
     }
   }
 
-  function toggleWishlist(id: string | number) {
-    wishlist = wishlist.includes(id) ? wishlist.filter((item) => item !== id) : [...wishlist, id];
-  }
-
   function resetProductFilters() {
     shop.activeCategory = 'semua';
     shop.catalogQuery = '';
@@ -150,6 +155,38 @@
   function productImage(product: (typeof PRODUCTS)[number]) {
     return (product as { image?: string }).image ?? '/two.png';
   }
+
+  let activeSortOption = $derived(
+    SORT_OPTIONS.find((option) => option.value === shop.catalogSortKey) ?? SORT_OPTIONS[0]
+  );
+
+  function selectSort(value: (typeof SORT_OPTIONS)[number]['value']) {
+    shop.catalogSortKey = value;
+    sortMenuOpen = false;
+  }
+
+  onMount(() => {
+    function onPointerDown(event: PointerEvent) {
+      if (!sortMenuOpen || !sortMenuEl) return;
+      if (!sortMenuEl.contains(event.target as Node)) {
+        sortMenuOpen = false;
+      }
+    }
+
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === 'Escape' && sortMenuOpen) {
+        sortMenuOpen = false;
+      }
+    }
+
+    document.addEventListener('pointerdown', onPointerDown);
+    document.addEventListener('keydown', onKeyDown);
+
+    return () => {
+      document.removeEventListener('pointerdown', onPointerDown);
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  });
 </script>
 
 <svelte:head>
@@ -353,24 +390,60 @@
               class="w-full rounded-full border border-light-outline-variant bg-light-surface-container-lowest py-3 pl-12 pr-4 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary/25"
             />
           </label>
-          <label class="relative shrink-0">
-            <span class="sr-only">Urutkan produk</span>
-            <select
-              bind:value={shop.catalogSortKey}
-              class="h-12 w-[148px] cursor-pointer appearance-none rounded-full border border-light-outline-variant bg-light-surface-container-lowest py-3 pl-4 pr-10 font-label text-label-md text-light-on-surface focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary/25 md:w-auto"
+          <div class="relative shrink-0" bind:this={sortMenuEl}>
+            <button
+              type="button"
+              aria-label="Urutkan produk"
+              aria-expanded={sortMenuOpen}
+              aria-haspopup="listbox"
+              onclick={() => {
+                sortMenuOpen = !sortMenuOpen;
+              }}
+              class={`inline-flex h-12 w-[10.5rem] cursor-pointer items-center justify-between gap-1.5 rounded-full border px-4 font-label text-label-md transition-colors duration-state-change ${
+                sortMenuOpen || shop.catalogSortKey !== 'relevan'
+                  ? 'border-light-primary/40 bg-light-primary-container text-light-on-primary-container'
+                  : 'border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low'
+              }`}
             >
-              <option class="text-light-on-surface" value="relevan">Relevan</option>
-              <option class="text-light-on-surface" value="terlaris">Terlaris</option>
-              <option class="text-light-on-surface" value="termurah">Harga terendah</option>
-              <option class="text-light-on-surface" value="termahal">Harga tertinggi</option>
-            </select>
-            <span
-              class="material-symbols-outlined pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-light-on-surface-variant"
-              aria-hidden="true"
-            >
-              expand_more
-            </span>
-          </label>
+              <span class="min-w-0 truncate">{activeSortOption.label}</span>
+              <span
+                class={`material-symbols-outlined shrink-0 text-title-md transition-transform duration-state-change ${
+                  sortMenuOpen ? 'rotate-180' : ''
+                }`}
+                aria-hidden="true"
+              >
+                expand_more
+              </span>
+            </button>
+
+            {#if sortMenuOpen}
+              <div
+                role="listbox"
+                aria-label="Opsi urutan produk"
+                class="absolute right-0 z-30 mt-2 w-56 overflow-hidden rounded-2xl border border-light-outline-variant bg-light-surface-container-lowest p-1.5 shadow-lg"
+              >
+                {#each SORT_OPTIONS as option (option.value)}
+                  {@const isActive = shop.catalogSortKey === option.value}
+                  <button
+                    type="button"
+                    role="option"
+                    aria-selected={isActive}
+                    onclick={() => selectSort(option.value)}
+                    class={`flex w-full cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5 text-left font-body text-body-md transition-colors ${
+                      isActive
+                        ? 'bg-light-primary-container text-light-on-primary-container'
+                        : 'text-light-on-surface hover:bg-light-surface-container-low'
+                    }`}
+                  >
+                    <span class="min-w-0 flex-1 truncate">{option.label}</span>
+                    {#if isActive}
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">check</span>
+                    {/if}
+                  </button>
+                {/each}
+              </div>
+            {/if}
+          </div>
         </div>
 
         <!-- Chip kategori: geser horizontal, mentok ke tepi layar di ponsel -->
@@ -420,7 +493,7 @@
       {#if visibleProducts.length > 0}
         <div class="grid grid-cols-2 gap-x-3 gap-y-6 md:gap-x-5 md:gap-y-8 lg:grid-cols-4">
           {#each visibleProducts as product (product.id)}
-            {@const liked = wishlist.includes(product.id)}
+            {@const liked = shop.isWishlisted(product.id)}
             <article class="group relative flex flex-col gap-3">
               <div class="relative aspect-[3/4] overflow-hidden rounded-3xl bg-light-surface-container-low">
                 <SafeImage
@@ -444,7 +517,7 @@
                   type="button"
                   aria-pressed={liked}
                   aria-label={liked ? `Hapus ${product.name} dari favorit` : `Simpan ${product.name} ke favorit`}
-                  onclick={() => toggleWishlist(product.id)}
+                  onclick={() => shop.toggleWishlist(product.id)}
                   class="absolute bottom-2.5 right-2.5 z-10 inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-white/90 text-light-on-surface shadow-sm backdrop-blur transition-transform active:scale-90"
                 >
                   <span

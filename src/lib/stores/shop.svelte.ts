@@ -4,8 +4,10 @@ import type {
   CartItem,
   CourierOption,
   OrderRecord,
+  OrderStatus,
   PaymentMethod,
   ProductCategory,
+  SavedAddress,
   UserAccount,
 } from '../types';
 
@@ -32,7 +34,17 @@ const STORAGE_KEYS = {
   user: 'ubel_user_v1',
   order: 'ubel_last_order_v1',
   orderHistory: 'ubel_order_history_v1',
+  wishlist: 'ubel_wishlist_v1',
 };
+
+const ORDER_STATUSES: OrderStatus[] = [
+  'menunggu_pembayaran',
+  'dibayar',
+  'diproses',
+  'dikirim',
+  'selesai',
+  'dibatalkan',
+];
 
 function readStorage<T>(key: string, fallback: T): T {
   if (!browser) return fallback;
@@ -43,6 +55,34 @@ function readStorage<T>(key: string, fallback: T): T {
   } catch {
     return fallback;
   }
+}
+
+function normalizeOrderStatus(
+  order: Partial<OrderRecord> & { paymentMethod?: PaymentMethod }
+): OrderStatus {
+  if (order.status && ORDER_STATUSES.includes(order.status)) {
+    return order.status;
+  }
+  return order.paymentMethod === 'va' ? 'menunggu_pembayaran' : 'dibayar';
+}
+
+function normalizeOrder(order: OrderRecord): OrderRecord {
+  return {
+    ...order,
+    status: normalizeOrderStatus(order),
+  };
+}
+
+function normalizeUser(user: UserAccount | null): UserAccount | null {
+  if (!user) return null;
+  return {
+    ...user,
+    addresses: user.addresses ?? [],
+  };
+}
+
+function createAddressId() {
+  return `addr-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
 }
 
 class ShopStore {
@@ -65,9 +105,19 @@ class ShopStore {
   );
   selectedCourierId = $state<'jne' | 'sicepat'>('jne');
   paymentMethod = $state<PaymentMethod>('qris');
-  user = $state<UserAccount | null>(readStorage<UserAccount | null>(STORAGE_KEYS.user, null));
-  lastOrder = $state<OrderRecord | null>(readStorage<OrderRecord | null>(STORAGE_KEYS.order, null));
-  orderHistory = $state<OrderRecord[]>(readStorage<OrderRecord[]>(STORAGE_KEYS.orderHistory, []));
+  user = $state<UserAccount | null>(
+    normalizeUser(readStorage<UserAccount | null>(STORAGE_KEYS.user, null))
+  );
+  lastOrder = $state<OrderRecord | null>(
+    (() => {
+      const order = readStorage<OrderRecord | null>(STORAGE_KEYS.order, null);
+      return order ? normalizeOrder(order) : null;
+    })()
+  );
+  orderHistory = $state<OrderRecord[]>(
+    readStorage<OrderRecord[]>(STORAGE_KEYS.orderHistory, []).map(normalizeOrder)
+  );
+  wishlistIds = $state<string[]>(readStorage<string[]>(STORAGE_KEYS.wishlist, []));
   isSearchOpen = $state(false);
   isSizeGuideOpen = $state(false);
   isLiveChatOpen = $state(false);
@@ -78,6 +128,11 @@ class ShopStore {
   private toastTimer: ReturnType<typeof setTimeout> | null = null;
 
   totalCartQuantity = $derived(this.cart.reduce((sum, item) => sum + item.quantity, 0));
+
+  defaultAddress = $derived.by(() => {
+    const addresses = this.user?.addresses ?? [];
+    return addresses.find((address) => address.isDefault) ?? addresses[0] ?? null;
+  });
 
   subtotal = $derived(
     this.cart.reduce((sum, item) => {
@@ -132,8 +187,17 @@ class ShopStore {
     }
   }
 
+  private persistWishlist() {
+    if (!browser) return;
+    try {
+      localStorage.setItem(STORAGE_KEYS.wishlist, JSON.stringify(this.wishlistIds));
+    } catch {
+      // ignore
+    }
+  }
+
   updateUser(user: UserAccount) {
-    this.user = user;
+    this.user = normalizeUser(user);
     this.persistUser();
   }
 
@@ -156,6 +220,28 @@ class ShopStore {
     }, 3200);
   }
 
+  isWishlisted(productId: string) {
+    return this.wishlistIds.includes(productId);
+  }
+
+  toggleWishlist(productId: string) {
+    if (this.wishlistIds.includes(productId)) {
+      this.wishlistIds = this.wishlistIds.filter((id) => id !== productId);
+      this.persistWishlist();
+      this.showToast('Dihapus dari wishlist.');
+      return;
+    }
+    this.wishlistIds = [...this.wishlistIds, productId];
+    this.persistWishlist();
+    const product = PRODUCTS.find((p) => p.id === productId);
+    this.showToast(`${product?.name ?? 'Produk'} ditambahkan ke wishlist.`);
+  }
+
+  removeFromWishlist(productId: string) {
+    this.wishlistIds = this.wishlistIds.filter((id) => id !== productId);
+    this.persistWishlist();
+  }
+
   addToCart(productId: string, color: string, size: string, quantity: number) {
     const itemId = `${productId}::${color}::${size}`;
     const existing = this.cart.find((i) => i.id === itemId);
@@ -169,6 +255,58 @@ class ShopStore {
     this.persistCart();
     const product = PRODUCTS.find((p) => p.id === productId);
     this.showToast(`${product?.name ?? 'Produk'} (${size}) ditambahkan ke keranjang.`, true);
+  }
+
+  cancelOrder(orderNumber: string) {
+    const target = this.orderHistory.find((order) => order.orderNumber === orderNumber);
+    if (!target) return;
+    if (target.status !== 'menunggu_pembayaran' && target.status !== 'dibayar') {
+      this.showToast('Pesanan ini tidak bisa dibatalkan.');
+      return;
+    }
+
+    this.orderHistory = this.orderHistory.map((order) =>
+      order.orderNumber === orderNumber ? { ...order, status: 'dibatalkan' } : order
+    );
+    if (this.lastOrder?.orderNumber === orderNumber) {
+      this.lastOrder = { ...this.lastOrder, status: 'dibatalkan' };
+      if (browser) {
+        try {
+          localStorage.setItem(STORAGE_KEYS.order, JSON.stringify(this.lastOrder));
+        } catch {
+          // ignore
+        }
+      }
+    }
+    this.persistOrderHistory();
+    this.showToast(`Pesanan ${orderNumber} dibatalkan.`);
+  }
+
+  buyAgain(order: OrderRecord) {
+    for (const item of order.items) {
+      const itemId = `${item.productId}::${item.color}::${item.size}`;
+      const existing = this.cart.find((cartItem) => cartItem.id === itemId);
+      if (existing) {
+        this.cart = this.cart.map((cartItem) =>
+          cartItem.id === itemId
+            ? { ...cartItem, quantity: cartItem.quantity + item.quantity }
+            : cartItem
+        );
+      } else {
+        this.cart = [
+          ...this.cart,
+          {
+            id: itemId,
+            productId: item.productId,
+            color: item.color,
+            size: item.size,
+            quantity: item.quantity,
+          },
+        ];
+      }
+    }
+    this.persistCart();
+    this.showToast('Produk dari pesanan ditambahkan ke keranjang.', true);
   }
 
   updateCartQuantity(itemId: string, delta: number) {
@@ -218,6 +356,7 @@ class ShopStore {
       name: derivedName || 'restiandf',
       email: cleanEmail || 'restiandf@example.com',
       phone: '0812-8899-1122',
+      addresses: [],
     };
     this.persistUser();
     this.showToast(`Selamat datang kembali, ${this.user.name.split(' ')[0]}!`);
@@ -228,6 +367,7 @@ class ShopStore {
       name: 'restiandf',
       email: 'restiandf@example.com',
       phone: '0812-8899-1122',
+      addresses: [],
     };
     this.persistUser();
     this.showToast('Berhasil masuk dengan akun Google.');
@@ -237,6 +377,83 @@ class ShopStore {
     this.user = null;
     this.persistUser();
     this.showToast('Kamu telah keluar dari akun.');
+  }
+
+  saveAddress(
+    input: Omit<SavedAddress, 'id' | 'isDefault'> & { id?: string; isDefault?: boolean }
+  ) {
+    if (!this.user) return;
+
+    const addresses = [...(this.user.addresses ?? [])];
+    const makeDefault = input.isDefault ?? addresses.length === 0;
+
+    if (input.id) {
+      this.user = {
+        ...this.user,
+        addresses: addresses.map((address) => {
+          if (address.id !== input.id) {
+            return makeDefault ? { ...address, isDefault: false } : address;
+          }
+          return {
+            ...address,
+            label: input.label,
+            recipientName: input.recipientName,
+            whatsapp: input.whatsapp,
+            address: input.address,
+            city: input.city,
+            postalCode: input.postalCode,
+            isDefault: makeDefault ? true : address.isDefault,
+          };
+        }),
+      };
+    } else {
+      const next: SavedAddress = {
+        id: createAddressId(),
+        label: input.label,
+        recipientName: input.recipientName,
+        whatsapp: input.whatsapp,
+        address: input.address,
+        city: input.city,
+        postalCode: input.postalCode,
+        isDefault: makeDefault,
+      };
+      this.user = {
+        ...this.user,
+        addresses: [
+          ...(makeDefault
+            ? addresses.map((address) => ({ ...address, isDefault: false }))
+            : addresses),
+          next,
+        ],
+      };
+    }
+
+    this.persistUser();
+    this.showToast('Alamat berhasil disimpan.');
+  }
+
+  removeAddress(addressId: string) {
+    if (!this.user) return;
+    const remaining = (this.user.addresses ?? []).filter((address) => address.id !== addressId);
+    if (remaining.length > 0 && !remaining.some((address) => address.isDefault)) {
+      remaining[0] = { ...remaining[0], isDefault: true };
+    }
+    this.user = { ...this.user, addresses: remaining };
+    this.persistUser();
+    this.showToast('Alamat dihapus.');
+  }
+
+  setDefaultAddress(addressId: string) {
+    if (!this.user) return;
+    this.user = {
+      ...this.user,
+      addresses: (this.user.addresses ?? []).map((address) => ({
+        ...address,
+        isDefault: address.id === addressId,
+      })),
+    };
+    this.persistUser();
+    this.showToast('Alamat utama diperbarui.');
   }
 
   placeOrder(recipient: {
@@ -262,6 +479,9 @@ class ShopStore {
       })
       .filter((x): x is NonNullable<typeof x> => x !== null);
 
+    const status: OrderStatus =
+      this.paymentMethod === 'va' ? 'menunggu_pembayaran' : 'dibayar';
+
     const record: OrderRecord = {
       orderNumber: `SK-${new Date().getFullYear()}-${String(
         Math.floor(1000 + Math.random() * 9000)
@@ -277,6 +497,7 @@ class ShopStore {
       postalCode: recipient.postalCode,
       courier: this.selectedCourier,
       paymentMethod: this.paymentMethod,
+      status,
       items: orderItems,
       subtotal: this.subtotal,
       discount: this.discount,

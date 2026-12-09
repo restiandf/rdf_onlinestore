@@ -1,12 +1,19 @@
 ﻿<script lang="ts">
+  import { goto } from '$app/navigation';
+  import { page } from '$app/state';
   import OrderStatusBadge from '#lib/components/OrderStatusBadge.svelte';
   import { formatRupiah, resolveProductImage } from '#lib/data/catalog';
   import { shop } from '#lib/stores/shop.svelte';
+  import type { OrderRecord, OrderStatus } from '#lib/types';
 
   const filters = [
     { id: 'semua', label: 'Semua' },
+    { id: 'menunggu_pembayaran', label: 'Menunggu pembayaran' },
     { id: 'dibayar', label: 'Dibayar' },
-    { id: 'menunggu', label: 'Menunggu' },
+    { id: 'diproses', label: 'Diproses' },
+    { id: 'dikirim', label: 'Dikirim' },
+    { id: 'selesai', label: 'Selesai' },
+    { id: 'dibatalkan', label: 'Dibatalkan' }
   ] as const;
 
   type OrderFilter = (typeof filters)[number]['id'];
@@ -18,9 +25,16 @@
   const totalSpentAll = $derived(orders.reduce((sum, order) => sum + order.total, 0));
   const filteredOrders = $derived.by(() => {
     if (activeFilter === 'semua') return orders;
-    return orders.filter((order) =>
-      activeFilter === 'dibayar' ? order.paymentMethod === 'qris' : order.paymentMethod === 'va'
-    );
+    return orders.filter((order) => order.status === activeFilter);
+  });
+
+  $effect(() => {
+    const orderParam = page.url.searchParams.get('order');
+    if (!orderParam) return;
+    if (orders.some((order) => order.orderNumber === orderParam)) {
+      expandedOrder = orderParam;
+      activeFilter = 'semua';
+    }
   });
 
   function setFilter(filter: OrderFilter) {
@@ -31,11 +45,27 @@
   function toggleOrder(orderNumber: string) {
     expandedOrder = expandedOrder === orderNumber ? null : orderNumber;
   }
-</script>
 
-<svelte:head>
-  <title>Pesanan Saya — Ubel</title>
-</svelte:head>
+  function borderTone(status: OrderStatus) {
+    if (status === 'dibatalkan') return 'border-l-light-error';
+    if (status === 'menunggu_pembayaran') return 'border-l-light-outline-variant';
+    if (status === 'selesai' || status === 'dikirim') return 'border-l-success';
+    return 'border-l-light-primary';
+  }
+
+  function canCancel(order: OrderRecord) {
+    return order.status === 'menunggu_pembayaran' || order.status === 'dibayar';
+  }
+
+  function cancelOrder(order: OrderRecord) {
+    shop.cancelOrder(order.orderNumber);
+  }
+
+  async function buyAgain(order: OrderRecord) {
+    shop.buyAgain(order);
+    await goto('/keranjang');
+  }
+</script>
 
 <div class="flex flex-col gap-6">
   <header class="flex flex-col gap-1.5">
@@ -57,8 +87,8 @@
     </div>
   </header>
 
-  <div
-    class="flex gap-1 overflow-x-auto rounded-full bg-light-surface-container p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+  <nav
+    class="-mx-page-margin flex gap-6 overflow-x-auto border-b border-light-outline-variant px-page-margin [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:px-0"
     role="group"
     aria-label="Filter pesanan"
   >
@@ -67,26 +97,22 @@
         type="button"
         aria-pressed={activeFilter === filter.id}
         onclick={() => setFilter(filter.id)}
-        class={`flex flex-1 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-4 py-2 font-label text-label-md transition-colors ${
+        class={`relative shrink-0 cursor-pointer pb-3 font-label text-label-lg transition-colors ${
           activeFilter === filter.id
-            ? 'bg-light-primary text-white shadow-sm'
+            ? 'text-light-on-surface'
             : 'text-light-on-surface-variant hover:text-light-on-surface'
         }`}
       >
-        <span
-          class={`h-1.5 w-1.5 rounded-full ${
-            filter.id === 'dibayar'
-              ? 'bg-light-primary'
-              : filter.id === 'menunggu'
-                ? 'bg-light-outline'
-                : 'bg-light-on-surface-variant'
-          }`}
-          aria-hidden="true"
-        ></span>
         {filter.label}
+        {#if activeFilter === filter.id}
+          <span
+            class="absolute inset-x-0 -bottom-px h-0.5 rounded-full bg-light-primary"
+            aria-hidden="true"
+          ></span>
+        {/if}
       </button>
     {/each}
-  </div>
+  </nav>
 
   {#if filteredOrders.length === 0}
     <div
@@ -108,7 +134,7 @@
       </p>
       {#if orders.length === 0}
         <a
-          href="/"
+          href="/#katalog"
           class="mt-5 inline-flex items-center justify-center rounded-full bg-light-primary px-5 py-2.5 font-label text-label-lg text-light-on-primary transition-colors hover:bg-light-primary-container"
         >
           Belanja sekarang
@@ -120,9 +146,7 @@
       {#each filteredOrders as order (order.orderNumber)}
         {@const isOpen = expandedOrder === order.orderNumber}
         <article
-          class={`overflow-hidden rounded-[20px] border border-light-outline-variant border-l-4 bg-light-surface-container-lowest ${
-            order.paymentMethod === 'qris' ? 'border-l-light-primary' : 'border-l-light-outline-variant'
-          }`}
+          class={`overflow-hidden rounded-[20px] border border-light-outline-variant border-l-4 bg-light-surface-container-lowest ${borderTone(order.status)}`}
         >
           <button
             type="button"
@@ -141,7 +165,7 @@
                   {order.createdAt}
                 </p>
               </div>
-              <OrderStatusBadge method={order.paymentMethod} />
+              <OrderStatusBadge status={order.status} />
             </div>
 
             <div class="flex items-end justify-between gap-4">
@@ -192,6 +216,25 @@
               id={`order-detail-${order.orderNumber}`}
               class="border-t border-light-outline-variant px-5 pb-5 pt-4 md:px-6 md:pb-6"
             >
+              {#if order.status === 'menunggu_pembayaran'}
+                <div class="mb-5 rounded-2xl border border-light-outline-variant bg-pop-blue-soft/60 p-4">
+                  <p class="font-label text-label-md text-light-primary">Instruksi pembayaran</p>
+                  {#if order.paymentMethod === 'qris'}
+                    <p class="mt-1 font-body text-body-md text-light-on-surface-variant">
+                      Bayar via QRIS sebesar
+                      <span class="font-mono text-light-on-surface">{formatRupiah(order.total)}</span>
+                      melalui GoPay, OVO, DANA, atau M-Banking.
+                    </p>
+                  {:else}
+                    <p class="mt-1 font-body text-body-md text-light-on-surface-variant">
+                      Transfer Virtual Account sebesar
+                      <span class="font-mono text-light-on-surface">{formatRupiah(order.total)}</span>
+                      sebelum batas waktu pembayaran habis.
+                    </p>
+                  {/if}
+                </div>
+              {/if}
+
               <ul class="flex flex-col gap-4">
                 {#each order.items as item (item.productId + item.color + item.size)}
                   <li class="flex items-center gap-3">
@@ -275,6 +318,31 @@
                     {order.courier.name} · {order.courier.estimate}
                   </p>
                 </div>
+              </div>
+
+              <div class="mt-5 flex flex-col gap-2 sm:flex-row sm:justify-end">
+                {#if canCancel(order)}
+                  <button
+                    type="button"
+                    onclick={() => cancelOrder(order)}
+                    class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border border-light-outline-variant px-5 py-2.5 font-label text-label-lg text-light-error transition-colors hover:bg-light-surface-container-low"
+                  >
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">
+                      cancel
+                    </span>
+                    Batalkan pesanan
+                  </button>
+                {/if}
+                <button
+                  type="button"
+                  onclick={() => buyAgain(order)}
+                  class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-light-primary px-5 py-2.5 font-label text-label-lg text-light-on-primary transition-colors hover:bg-light-primary-container"
+                >
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">
+                    replay
+                  </span>
+                  Beli lagi
+                </button>
               </div>
             </div>
           {/if}

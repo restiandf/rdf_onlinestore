@@ -1,10 +1,19 @@
 ﻿<script lang="ts">
+  import { onMount } from 'svelte';
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { shop } from '#lib/stores/shop.svelte';
   import type { ProductCategory } from '#lib/types';
 
   let accountMenuOpen = $state(false);
+  let accountMenuEl: HTMLDivElement | undefined = $state();
+
+  const accountMenuItems = [
+    { href: '/akun?tab=ringkasan', label: 'Ringkasan', icon: 'space_dashboard' },
+    { href: '/akun?tab=pesanan', label: 'Pesanan', icon: 'receipt_long' },
+    { href: '/akun?tab=wishlist', label: 'Wishlist', icon: 'favorite' },
+    { href: '/akun?tab=profil', label: 'Profil', icon: 'person' }
+  ] as const;
 
   async function goToCategory(category: ProductCategory) {
     shop.activeCategory = category;
@@ -28,6 +37,33 @@
   function isNavActive(category: ProductCategory): boolean {
     return page.url.pathname === '/' && shop.activeCategory === category;
   }
+
+  function closeAccountMenu() {
+    accountMenuOpen = false;
+  }
+
+  onMount(() => {
+    function onPointerDown(event: PointerEvent) {
+      if (!accountMenuOpen || !accountMenuEl) return;
+      if (!accountMenuEl.contains(event.target as Node)) {
+        closeAccountMenu();
+      }
+    }
+
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === 'Escape' && accountMenuOpen) {
+        closeAccountMenu();
+      }
+    }
+
+    document.addEventListener('pointerdown', onPointerDown);
+    document.addEventListener('keydown', onKeyDown);
+
+    return () => {
+      document.removeEventListener('pointerdown', onPointerDown);
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  });
 </script>
 
 <header class="sticky top-0 z-30 bg-light-surface-container-lowest/85 backdrop-blur-xl border-b border-light-outline-variant/80">
@@ -115,10 +151,9 @@
       <a
         href="/keranjang"
         aria-label={`Buka keranjang belanja, ${shop.totalCartQuantity} barang`}
-        class="inline-flex items-center gap-1.5 px-2.5 h-9 rounded-full bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container transition-colors duration-state-change whitespace-nowrap sm:gap-2 sm:px-4"
+        class="inline-flex items-center gap-1.5 px-2.5 h-9 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-md hover:bg-light-surface-container transition-colors duration-state-change whitespace-nowrap"
       >
         <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>
-        <span class="hidden sm:inline">Keranjang</span>
         <span
           aria-hidden="true"
           class="px-1.5 py-0.5 rounded-full bg-light-secondary text-light-on-secondary font-mono text-label-md tabular-nums"
@@ -128,10 +163,12 @@
       </a>
 
       {#if shop.user}
-        <div class="relative">
+        <div class="relative" bind:this={accountMenuEl}>
           <button
             type="button"
             aria-label="Menu akun"
+            aria-expanded={accountMenuOpen}
+            aria-haspopup="menu"
             onclick={() => {
               accountMenuOpen = !accountMenuOpen;
             }}
@@ -145,6 +182,8 @@
 
           {#if accountMenuOpen}
             <div
+              role="menu"
+              aria-label="Menu akun"
               class="absolute right-0 mt-2 w-56 rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-md p-2 z-40"
             >
               <div class="px-3 py-2 border-b border-light-outline-variant">
@@ -155,35 +194,33 @@
                   {shop.user.email}
                 </p>
               </div>
-              <a
-                href="/buyer/dashboard"
-                onclick={() => {
-                  accountMenuOpen = false;
-                }}
-                class="block w-full text-left px-3 py-2 mt-1 rounded-sm font-body text-body-md text-light-on-surface hover:bg-light-surface-container-low"
-              >
-                <span class="material-symbols-outlined text-title-md mr-2" aria-hidden="true">dashboard</span>
-                Dashboard
-              </a>
-              <a
-                href="/keranjang"
-                onclick={() => {
-                  accountMenuOpen = false;
-                }}
-                class="block w-full text-left px-3 py-2 mt-1 rounded-sm font-body text-body-md text-light-on-surface hover:bg-light-surface-container-low"
-              >
-                Keranjang Belanja
-              </a>
-              <button
-                type="button"
-                onclick={() => {
-                  accountMenuOpen = false;
-                  shop.logout();
-                }}
-                class="w-full text-left px-3 py-2 rounded-sm font-body text-body-md text-light-error hover:bg-light-surface-container-low cursor-pointer"
-              >
-                Keluar Akun
-              </button>
+              <div class="mt-1 flex flex-col gap-0.5">
+                {#each accountMenuItems as item}
+                  <a
+                    href={item.href}
+                    role="menuitem"
+                    onclick={closeAccountMenu}
+                    class="flex items-center gap-2 w-full px-3 py-2 rounded-sm font-body text-body-md text-light-on-surface hover:bg-light-surface-container-low"
+                  >
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">{item.icon}</span>
+                    {item.label}
+                  </a>
+                {/each}
+              </div>
+              <div class="mt-1 border-t border-light-outline-variant pt-1">
+                <button
+                  type="button"
+                  role="menuitem"
+                  onclick={() => {
+                    closeAccountMenu();
+                    shop.logout();
+                  }}
+                  class="flex items-center gap-2 w-full px-3 py-2 rounded-sm font-body text-body-md text-light-error hover:bg-light-surface-container-low cursor-pointer"
+                >
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+                  Keluar
+                </button>
+              </div>
             </div>
           {/if}
         </div>
