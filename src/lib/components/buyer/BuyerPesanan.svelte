@@ -8,9 +8,8 @@
 
   const filters = [
     { id: 'semua', label: 'Semua' },
-    { id: 'menunggu_pembayaran', label: 'Menunggu pembayaran' },
-    { id: 'dibayar', label: 'Dibayar' },
-    { id: 'diproses', label: 'Diproses' },
+    { id: 'belum_bayar', label: 'Belum Bayar' },
+    { id: 'dikemas', label: 'Dikemas' },
     { id: 'dikirim', label: 'Dikirim' },
     { id: 'selesai', label: 'Selesai' },
     { id: 'dibatalkan', label: 'Dibatalkan' }
@@ -18,14 +17,26 @@
 
   type OrderFilter = (typeof filters)[number]['id'];
 
+  const FILTER_STATUSES: Record<Exclude<OrderFilter, 'semua'>, OrderStatus[]> = {
+    belum_bayar: ['menunggu_pembayaran'],
+    dikemas: ['dibayar', 'diproses'],
+    dikirim: ['dikirim'],
+    selesai: ['selesai'],
+    dibatalkan: ['dibatalkan']
+  };
+
   let activeFilter = $state<OrderFilter>('semua');
   let expandedOrder = $state<string | null>(null);
 
   const orders = $derived(shop.orderHistory);
   const totalSpentAll = $derived(orders.reduce((sum, order) => sum + order.total, 0));
+  const pendingOrders = $derived(
+    orders.filter((order) => order.status === 'menunggu_pembayaran').length
+  );
   const filteredOrders = $derived.by(() => {
     if (activeFilter === 'semua') return orders;
-    return orders.filter((order) => order.status === activeFilter);
+    const statuses = FILTER_STATUSES[activeFilter];
+    return orders.filter((order) => statuses.includes(order.status));
   });
 
   $effect(() => {
@@ -44,13 +55,6 @@
 
   function toggleOrder(orderNumber: string) {
     expandedOrder = expandedOrder === orderNumber ? null : orderNumber;
-  }
-
-  function borderTone(status: OrderStatus) {
-    if (status === 'dibatalkan') return 'border-l-light-error';
-    if (status === 'menunggu_pembayaran') return 'border-l-light-outline-variant';
-    if (status === 'selesai' || status === 'dikirim') return 'border-l-success';
-    return 'border-l-light-primary';
   }
 
   function canCancel(order: OrderRecord) {
@@ -86,6 +90,72 @@
       </span>
     </div>
   </header>
+
+  <section
+    aria-label="Statistik pesanan"
+    class="overflow-hidden rounded-[20px] border border-light-outline-variant bg-light-surface-container-lowest"
+  >
+    <div
+      class="grid grid-cols-1 divide-y divide-light-outline-variant sm:grid-cols-3 sm:divide-x sm:divide-y-0"
+    >
+      <div class="p-4 md:p-5">
+        <div class="flex items-center gap-2.5">
+          <span
+            class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-pop-blue-soft text-light-primary"
+          >
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shopping_bag</span>
+          </span>
+          <p class="font-label text-label-md text-light-on-surface-variant">Total pesanan</p>
+        </div>
+        <p class="mt-3 font-headline text-headline-md font-extrabold tabular-nums text-light-on-surface">
+          {orders.length}
+        </p>
+        {#if pendingOrders > 0}
+          <p class="mt-1 font-body text-label-md text-light-on-surface-variant">
+            {pendingOrders} belum bayar
+          </p>
+        {/if}
+      </div>
+
+      <div class="p-4 md:p-5">
+        <div class="flex items-center gap-2.5">
+          <span
+            class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-pop-blue-soft text-light-primary"
+          >
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">payments</span>
+          </span>
+          <p class="font-label text-label-md text-light-on-surface-variant">Total belanja</p>
+        </div>
+        <p class="mt-3 font-headline text-headline-md font-extrabold tabular-nums text-light-on-surface">
+          {formatRupiah(totalSpentAll)}
+        </p>
+      </div>
+
+      <div class="p-4 md:p-5">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex min-w-0 items-center gap-2.5">
+            <span
+              class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-pop-blue-mist text-light-primary"
+            >
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">
+                shopping_cart
+              </span>
+            </span>
+            <p class="font-label text-label-md text-light-on-surface-variant">Item di keranjang</p>
+          </div>
+          <a
+            href="/keranjang"
+            class="shrink-0 rounded-full px-2 py-1 font-label text-label-md text-light-primary transition-colors hover:bg-pop-blue-soft"
+          >
+            Lihat
+          </a>
+        </div>
+        <p class="mt-3 font-headline text-headline-md font-extrabold tabular-nums text-light-on-surface">
+          {shop.totalCartQuantity}
+        </p>
+      </div>
+    </div>
+  </section>
 
   <nav
     class="-mx-page-margin flex gap-6 overflow-x-auto border-b border-light-outline-variant px-page-margin [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:px-0"
@@ -146,7 +216,7 @@
       {#each filteredOrders as order (order.orderNumber)}
         {@const isOpen = expandedOrder === order.orderNumber}
         <article
-          class={`overflow-hidden rounded-[20px] border border-light-outline-variant border-l-4 bg-light-surface-container-lowest ${borderTone(order.status)}`}
+          class="overflow-hidden rounded-[20px] border border-light-outline-variant bg-light-surface-container-lowest"
         >
           <button
             type="button"

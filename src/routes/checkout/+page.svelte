@@ -5,6 +5,37 @@
   import { shop } from '#lib/stores/shop.svelte';
   import type { OrderRecord, SavedAddress } from '#lib/types';
 
+  type AddressField = 'name' | 'whatsapp' | 'address' | 'city' | 'postalCode';
+
+  type AddressFieldConfig = {
+    key: AddressField;
+    label: string;
+    error: string;
+    kind?: 'text' | 'tel' | 'textarea';
+    inputmode?: 'numeric';
+    tabular?: boolean;
+  };
+
+  const ADDRESS_FIELD_ROWS: AddressFieldConfig[][] = [
+    [
+      { key: 'name', label: 'Nama Lengkap', error: 'Nama wajib diisi' },
+      { key: 'whatsapp', label: 'Nomor WhatsApp', error: 'WhatsApp wajib diisi', kind: 'tel', inputmode: 'numeric', tabular: true }
+    ],
+    [{ key: 'address', label: 'Alamat Lengkap', error: 'Alamat wajib diisi', kind: 'textarea' }],
+    [
+      { key: 'city', label: 'Kota / Kecamatan', error: 'Kota wajib diisi' },
+      { key: 'postalCode', label: 'Kode Pos', error: 'Kode pos wajib diisi', inputmode: 'numeric', tabular: true }
+    ]
+  ];
+
+  const EMPTY_FIELD_ERRORS: Record<AddressField, boolean> = {
+    name: false,
+    whatsapp: false,
+    address: false,
+    city: false,
+    postalCode: false
+  };
+
   const savedAddresses = $derived(shop.user?.addresses ?? []);
   const defaultAddress = $derived(shop.defaultAddress);
 
@@ -21,30 +52,51 @@
 
   const bootstrap = initialFromAddress(defaultAddress);
 
-  let name = $state(bootstrap.name);
-  let whatsapp = $state(bootstrap.whatsapp);
-  let address = $state(bootstrap.address);
-  let city = $state(bootstrap.city);
-  let postalCode = $state(bootstrap.postalCode);
+  let form = $state({
+    name: bootstrap.name,
+    whatsapp: bootstrap.whatsapp,
+    address: bootstrap.address,
+    city: bootstrap.city,
+    postalCode: bootstrap.postalCode
+  });
   let selectedAddressId = $state<string | null>(bootstrap.selectedId);
   let formError = $state<string | null>(null);
   let confirmedOrder = $state<OrderRecord | null>(null);
+  let fieldErrors = $state({ ...EMPTY_FIELD_ERRORS });
+
+  function fieldClass(hasError: boolean, extra = '') {
+    const tone = hasError
+      ? 'border-light-error focus:border-light-error focus:ring-light-error'
+      : 'border-light-outline-variant focus:border-light-primary focus:ring-light-primary';
+    return `w-full rounded-md border bg-light-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-light-on-surface focus:outline-none focus:ring-1 ${tone} ${extra}`;
+  }
 
   function applyAddress(addr: SavedAddress) {
     selectedAddressId = addr.id;
-    name = addr.recipientName;
-    whatsapp = addr.whatsapp;
-    address = addr.address;
-    city = addr.city;
-    postalCode = addr.postalCode;
+    form = {
+      name: addr.recipientName,
+      whatsapp: addr.whatsapp,
+      address: addr.address,
+      city: addr.city,
+      postalCode: addr.postalCode
+    };
+    fieldErrors = { ...EMPTY_FIELD_ERRORS };
+    formError = null;
   }
 
-  function clearSavedSelection() {
+  function onAddressInput(field: AddressField) {
     selectedAddressId = null;
+    if (fieldErrors[field]) fieldErrors = { ...fieldErrors, [field]: false };
+    if (formError) formError = null;
   }
 
   function handlePlaceOrder() {
-    if (!name.trim() || !whatsapp.trim() || !address.trim() || !city.trim() || !postalCode.trim()) {
+    const nextErrors = Object.fromEntries(
+      (Object.keys(EMPTY_FIELD_ERRORS) as AddressField[]).map((key) => [key, !form[key].trim()])
+    ) as Record<AddressField, boolean>;
+    fieldErrors = nextErrors;
+
+    if (Object.values(nextErrors).some(Boolean)) {
       formError = 'Lengkapi seluruh informasi alamat penerima sebelum melanjutkan.';
       return;
     }
@@ -54,18 +106,18 @@
     }
     formError = null;
     confirmedOrder = shop.placeOrder({
-      name: name.trim(),
-      whatsapp: whatsapp.trim(),
-      address: address.trim(),
-      city: city.trim(),
-      postalCode: postalCode.trim(),
+      name: form.name.trim(),
+      whatsapp: form.whatsapp.trim(),
+      address: form.address.trim(),
+      city: form.city.trim(),
+      postalCode: form.postalCode.trim()
     });
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 </script>
 
 <svelte:head>
-  <title>Checkout — Ubel</title>
+  <title>Checkout - Ubel</title>
 </svelte:head>
 
 <div class="min-h-screen flex flex-col">
@@ -222,7 +274,7 @@
                 </h2>
                 {#if shop.user}
                   <a
-                    href="/akun?tab=profil"
+                    href="/buyer/profil"
                     class="font-label text-label-md text-light-primary hover:underline"
                   >
                     Kelola alamat
@@ -263,7 +315,9 @@
                   {/each}
                   <button
                     type="button"
-                    onclick={clearSavedSelection}
+                    onclick={() => {
+                      selectedAddressId = null;
+                    }}
                     class="self-start font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface"
                   >
                     Isi alamat baru
@@ -271,63 +325,43 @@
                 </div>
               {/if}
 
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
-                <label class="flex flex-col gap-1.5">
-                  <span class="font-label text-label-md text-light-on-surface">Nama Lengkap</span>
-                  <input
-                    type="text"
-                    bind:value={name}
-                    oninput={clearSavedSelection}
-                    class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none"
-                  />
-                </label>
-
-                <label class="flex flex-col gap-1.5">
-                  <span class="font-label text-label-md text-light-on-surface">Nomor WhatsApp</span>
-                  <input
-                    type="tel"
-                    inputmode="numeric"
-                    bind:value={whatsapp}
-                    oninput={clearSavedSelection}
-                    class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none"
-                  />
-                </label>
-              </div>
-
-              <label class="flex flex-col gap-1.5">
-                <span class="font-label text-label-md text-light-on-surface">Alamat Lengkap</span>
-                <textarea
-                  bind:value={address}
-                  oninput={clearSavedSelection}
-                  rows="3"
-                  class="w-full min-h-24 resize-y rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none"
-                ></textarea>
-              </label>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
-                <label class="flex flex-col gap-1.5">
-                  <span class="font-label text-label-md text-light-on-surface">
-                    Kota / Kecamatan
-                  </span>
-                  <input
-                    type="text"
-                    bind:value={city}
-                    oninput={clearSavedSelection}
-                    class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none"
-                  />
-                </label>
-
-                <label class="flex flex-col gap-1.5">
-                  <span class="font-label text-label-md text-light-on-surface">Kode Pos</span>
-                  <input
-                    type="text"
-                    inputmode="numeric"
-                    bind:value={postalCode}
-                    oninput={clearSavedSelection}
-                    class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none"
-                  />
-                </label>
-              </div>
+              {#each ADDRESS_FIELD_ROWS as row (row.map((field) => field.key).join('-'))}
+                <div
+                  class={row.length > 1 ? 'grid grid-cols-1 gap-gutter-md sm:grid-cols-2' : 'contents'}
+                >
+                  {#each row as field (field.key)}
+                    {@const hasError = fieldErrors[field.key]}
+                    <label class="flex flex-col gap-1.5">
+                      <span
+                        class={`font-label text-label-md ${hasError ? 'text-light-error' : 'text-light-on-surface'}`}
+                      >
+                        {field.label}
+                      </span>
+                      {#if field.kind === 'textarea'}
+                        <textarea
+                          bind:value={form[field.key]}
+                          aria-invalid={hasError}
+                          oninput={() => onAddressInput(field.key)}
+                          rows="3"
+                          class={fieldClass(hasError, 'min-h-24 resize-y')}
+                        ></textarea>
+                      {:else}
+                        <input
+                          type={field.kind === 'tel' ? 'tel' : 'text'}
+                          inputmode={field.inputmode}
+                          bind:value={form[field.key]}
+                          aria-invalid={hasError}
+                          oninput={() => onAddressInput(field.key)}
+                          class={fieldClass(hasError, field.tabular ? 'tabular-nums' : '')}
+                        />
+                      {/if}
+                      {#if hasError}
+                        <span class="font-body text-label-md text-light-error">{field.error}</span>
+                      {/if}
+                    </label>
+                  {/each}
+                </div>
+              {/each}
             </section>
 
             <!-- 2. Kurir Pengiriman -->
@@ -455,7 +489,7 @@
 
           <!-- Right: Order Summary -->
           <aside class="lg:col-span-4 lg:sticky lg:top-20 lg:self-start rounded-[20px] shadow-[0_8px_24px_rgba(0,0,0,0.06)] bg-light-surface-container-lowest p-6 flex flex-col gap-gutter-lg">
-            <h2 class="font-headline text-headline-md text-light-on-surface">Ringkasan Pesanan</h2>
+            <h2 class="font-headline text-headline-md text-light-on-surface">Detail Pesanan</h2>
 
             <div class="flex flex-col gap-gutter-md">
               {#each shop.cart as item (item.id)}
@@ -531,7 +565,7 @@
               <span class="material-symbols-outlined text-title-md" aria-hidden="true">
                 verified_user
               </span>
-              <span>Buat Pesanan — {formatRupiah(shop.total)}</span>
+              <span>Buat Pesanan {formatRupiah(shop.total)}</span>
             </button>
 
             <p class="font-body text-label-md text-light-on-surface-variant text-center">

@@ -493,7 +493,7 @@
       {#if visibleProducts.length > 0}
         <div class="grid grid-cols-2 gap-x-3 gap-y-6 md:gap-x-5 md:gap-y-8 lg:grid-cols-4">
           {#each visibleProducts as product (product.id)}
-            {@const liked = shop.isWishlisted(product.id)}
+            {@const liked = shop.isFavorit(product.id)}
             <article class="group relative flex flex-col gap-3">
               <div class="relative aspect-[3/4] overflow-hidden rounded-3xl bg-light-surface-container-low">
                 <SafeImage
@@ -517,7 +517,7 @@
                   type="button"
                   aria-pressed={liked}
                   aria-label={liked ? `Hapus ${product.name} dari favorit` : `Simpan ${product.name} ke favorit`}
-                  onclick={() => shop.toggleWishlist(product.id)}
+                  onclick={() => shop.toggleFavorit(product.id)}
                   class="absolute bottom-2.5 right-2.5 z-10 inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-white/90 text-light-on-surface shadow-sm backdrop-blur transition-transform active:scale-90"
                 >
                   <span

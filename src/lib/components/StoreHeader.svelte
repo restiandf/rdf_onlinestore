@@ -9,10 +9,9 @@
   let accountMenuEl: HTMLDivElement | undefined = $state();
 
   const accountMenuItems = [
-    { href: '/akun?tab=ringkasan', label: 'Ringkasan', icon: 'space_dashboard' },
-    { href: '/akun?tab=pesanan', label: 'Pesanan', icon: 'receipt_long' },
-    { href: '/akun?tab=wishlist', label: 'Wishlist', icon: 'favorite' },
-    { href: '/akun?tab=profil', label: 'Profil', icon: 'person' }
+    { href: '/buyer/pesanan', label: 'Pesanan Saya', icon: 'receipt_long' },
+    { href: '/buyer/favorit', label: 'Favorit', icon: 'favorite' },
+    { href: '/buyer/profil', label: 'Profil', icon: 'person' }
   ] as const;
 
   async function goToCategory(category: ProductCategory) {

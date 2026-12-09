@@ -13,9 +13,9 @@
     OrderStatus,
     { label: string; tone: 'primary' | 'muted' | 'success' | 'warn' | 'error' }
   > = {
-    menunggu_pembayaran: { label: 'Menunggu pembayaran', tone: 'warn' },
-    dibayar: { label: 'Dibayar', tone: 'primary' },
-    diproses: { label: 'Diproses', tone: 'primary' },
+    menunggu_pembayaran: { label: 'Belum Bayar', tone: 'warn' },
+    dibayar: { label: 'Dikemas', tone: 'primary' },
+    diproses: { label: 'Dikemas', tone: 'primary' },
     dikirim: { label: 'Dikirim', tone: 'success' },
     selesai: { label: 'Selesai', tone: 'success' },
     dibatalkan: { label: 'Dibatalkan', tone: 'error' }

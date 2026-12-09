@@ -17,7 +17,7 @@
 </script>
 
 <svelte:head>
-  <title>Keranjang Belanja — Ubel</title>
+  <title>Keranjang Belanja - Ubel</title>
 </svelte:head>
 
 <div class="min-h-screen flex flex-col">
@@ -143,7 +143,7 @@
 
         <!-- Right: Summary Card -->
         <aside class="lg:col-span-4 rounded-[20px] shadow-[0_12px_36px_rgba(0,0,0,0.06)] bg-light-surface-container-lowest p-6 flex flex-col gap-gutter-lg">
-          <h2 class="font-headline text-headline-md text-light-on-surface">Ringkasan Belanja</h2>
+          <h2 class="font-headline text-headline-md text-light-on-surface">Detail Belanja</h2>
 
           <!-- Promo Code -->
           <div class="flex flex-col gap-2">

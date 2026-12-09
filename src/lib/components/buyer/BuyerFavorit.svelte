@@ -3,8 +3,8 @@
   import { PRODUCTS, formatRupiah } from '#lib/data/catalog';
   import { shop } from '#lib/stores/shop.svelte';
 
-  const wishlistProducts = $derived(
-    shop.wishlistIds
+  const favoritProducts = $derived(
+    shop.favoritIds
       .map((id) => PRODUCTS.find((product) => product.id === id))
       .filter((product): product is (typeof PRODUCTS)[number] => Boolean(product))
   );
@@ -21,7 +21,7 @@
     <h1
       class="font-headline text-headline-lg-mobile font-extrabold tracking-tight text-light-on-surface md:text-headline-lg"
     >
-      Wishlist
+      Favorit
     </h1>
     <p class="font-body text-body-md text-light-on-surface-variant">
       Simpan koleksi favoritmu dan lanjut belanja kapan saja.
@@ -31,12 +31,12 @@
         class="inline-flex items-center gap-1.5 rounded-full bg-pop-blue-soft px-3 py-1 font-label text-label-md text-light-primary"
       >
         <span class="material-symbols-outlined text-[14px]" aria-hidden="true">favorite</span>
-        {wishlistProducts.length} produk
+        {favoritProducts.length} produk
       </span>
     </div>
   </header>
 
-  {#if wishlistProducts.length === 0}
+  {#if favoritProducts.length === 0}
     <div
       class="flex flex-col items-center rounded-[20px] border border-dashed border-light-outline-variant bg-light-surface-container-lowest px-6 py-12 text-center"
     >
@@ -47,7 +47,7 @@
         favorite
       </span>
       <h2 class="mt-3 font-title text-title-md font-bold text-light-on-surface">
-        Wishlist masih kosong
+        Belum ada favorit
       </h2>
       <p class="mt-1 max-w-xs font-body text-body-md text-light-on-surface-variant">
         Ketuk ikon hati di katalog untuk menyimpan produk yang kamu suka.
@@ -61,7 +61,7 @@
     </div>
   {:else}
     <ul class="divide-y divide-light-outline-variant overflow-hidden rounded-[20px] border border-light-outline-variant bg-light-surface-container-lowest">
-      {#each wishlistProducts as product (product.id)}
+      {#each favoritProducts as product (product.id)}
         <li class="flex items-center gap-3 p-3 md:gap-4 md:p-4">
           <a
             href={`/produk/${product.slug}`}
@@ -100,8 +100,8 @@
               </button>
               <button
                 type="button"
-                aria-label={`Hapus ${product.name} dari wishlist`}
-                onclick={() => shop.toggleWishlist(product.id)}
+                aria-label={`Hapus ${product.name} dari favorit`}
+                onclick={() => shop.toggleFavorit(product.id)}
                 class="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-light-outline-variant px-4 py-2 font-label text-label-md text-light-error transition-colors hover:bg-light-surface-container-low"
               >
                 <span class="material-symbols-outlined text-[16px]" aria-hidden="true">

@@ -34,7 +34,7 @@ const STORAGE_KEYS = {
   user: 'ubel_user_v1',
   order: 'ubel_last_order_v1',
   orderHistory: 'ubel_order_history_v1',
-  wishlist: 'ubel_wishlist_v1',
+  favorit: 'ubel_favorit_v1',
 };
 
 const ORDER_STATUSES: OrderStatus[] = [
@@ -117,7 +117,7 @@ class ShopStore {
   orderHistory = $state<OrderRecord[]>(
     readStorage<OrderRecord[]>(STORAGE_KEYS.orderHistory, []).map(normalizeOrder)
   );
-  wishlistIds = $state<string[]>(readStorage<string[]>(STORAGE_KEYS.wishlist, []));
+  favoritIds = $state<string[]>(readStorage<string[]>(STORAGE_KEYS.favorit, []));
   isSearchOpen = $state(false);
   isSizeGuideOpen = $state(false);
   isLiveChatOpen = $state(false);
@@ -187,10 +187,10 @@ class ShopStore {
     }
   }
 
-  private persistWishlist() {
+  private persistFavorit() {
     if (!browser) return;
     try {
-      localStorage.setItem(STORAGE_KEYS.wishlist, JSON.stringify(this.wishlistIds));
+      localStorage.setItem(STORAGE_KEYS.favorit, JSON.stringify(this.favoritIds));
     } catch {
       // ignore
     }
@@ -220,26 +220,26 @@ class ShopStore {
     }, 3200);
   }
 
-  isWishlisted(productId: string) {
-    return this.wishlistIds.includes(productId);
+  isFavorit(productId: string) {
+    return this.favoritIds.includes(productId);
   }
 
-  toggleWishlist(productId: string) {
-    if (this.wishlistIds.includes(productId)) {
-      this.wishlistIds = this.wishlistIds.filter((id) => id !== productId);
-      this.persistWishlist();
-      this.showToast('Dihapus dari wishlist.');
+  toggleFavorit(productId: string) {
+    if (this.favoritIds.includes(productId)) {
+      this.favoritIds = this.favoritIds.filter((id) => id !== productId);
+      this.persistFavorit();
+      this.showToast('Dihapus dari favorit.');
       return;
     }
-    this.wishlistIds = [...this.wishlistIds, productId];
-    this.persistWishlist();
+    this.favoritIds = [...this.favoritIds, productId];
+    this.persistFavorit();
     const product = PRODUCTS.find((p) => p.id === productId);
-    this.showToast(`${product?.name ?? 'Produk'} ditambahkan ke wishlist.`);
+    this.showToast(`${product?.name ?? 'Produk'} ditambahkan ke favorit.`);
   }
 
-  removeFromWishlist(productId: string) {
-    this.wishlistIds = this.wishlistIds.filter((id) => id !== productId);
-    this.persistWishlist();
+  removeFromFavorit(productId: string) {
+    this.favoritIds = this.favoritIds.filter((id) => id !== productId);
+    this.persistFavorit();
   }
 
   addToCart(productId: string, color: string, size: string, quantity: number) {

@@ -23,7 +23,7 @@
 </script>
 
 <svelte:head>
-  <title>Masuk Akun — Ubel</title>
+  <title>Masuk Akun - Ubel</title>
 </svelte:head>
 
 <div class="min-h-screen flex flex-col justify-between gap-gutter-xl px-page-margin py-8">
@@ -47,7 +47,7 @@
           {mode === 'login' ? 'Masuk ke Akunmu' : 'Buat Akun Baru'}
         </h1>
         <p class="font-body text-body-md text-light-on-surface-variant">
-          Pantau status pesanan, simpan alamat pengiriman, dan kelola wishlist pakaianmu.
+          Pantau status pesanan, simpan alamat pengiriman, dan kelola favorit pakaianmu.
         </p>
       </div>
 
