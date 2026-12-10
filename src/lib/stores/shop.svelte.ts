@@ -260,7 +260,7 @@ class ShopStore {
   cancelOrder(orderNumber: string) {
     const target = this.orderHistory.find((order) => order.orderNumber === orderNumber);
     if (!target) return;
-    if (target.status !== 'menunggu_pembayaran' && target.status !== 'dibayar') {
+    if (target.status !== 'menunggu_pembayaran') {
       this.showToast('Pesanan ini tidak bisa dibatalkan.');
       return;
     }

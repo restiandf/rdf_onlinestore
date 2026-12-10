@@ -58,7 +58,11 @@
   }
 
   function canCancel(order: OrderRecord) {
-    return order.status === 'menunggu_pembayaran' || order.status === 'dibayar';
+    return order.status === 'menunggu_pembayaran';
+  }
+
+  function canBuyAgain(order: OrderRecord) {
+    return order.status === 'selesai' || order.status === 'dibatalkan';
   }
 
   function cancelOrder(order: OrderRecord) {
@@ -72,25 +76,6 @@
 </script>
 
 <div class="flex flex-col gap-6">
-  <header class="flex flex-col gap-1.5">
-    <h1
-      class="font-headline text-headline-lg-mobile font-extrabold tracking-tight text-light-on-surface md:text-headline-lg"
-    >
-      Pesanan Saya
-    </h1>
-    <div class="mt-1 flex flex-wrap items-center gap-2" role="status">
-      <span
-        class="inline-flex items-center gap-1.5 rounded-full bg-pop-blue-soft px-3 py-1 font-label text-label-md text-light-primary"
-      >
-        <span class="h-1.5 w-1.5 rounded-full bg-light-primary" aria-hidden="true"></span>
-        {orders.length} pesanan
-      </span>
-      <span class="font-body text-body-md text-light-on-surface-variant">
-        Total {formatRupiah(totalSpentAll)}
-      </span>
-    </div>
-  </header>
-
   <section
     aria-label="Statistik pesanan"
     class="overflow-hidden rounded-[20px] border border-light-outline-variant bg-light-surface-container-lowest"
@@ -390,30 +375,34 @@
                 </div>
               </div>
 
-              <div class="mt-5 flex flex-col gap-2 sm:flex-row sm:justify-end">
-                {#if canCancel(order)}
-                  <button
-                    type="button"
-                    onclick={() => cancelOrder(order)}
-                    class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border border-light-outline-variant px-5 py-2.5 font-label text-label-lg text-light-error transition-colors hover:bg-light-surface-container-low"
-                  >
-                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">
-                      cancel
-                    </span>
-                    Batalkan pesanan
-                  </button>
-                {/if}
-                <button
-                  type="button"
-                  onclick={() => buyAgain(order)}
-                  class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-light-primary px-5 py-2.5 font-label text-label-lg text-light-on-primary transition-colors hover:bg-light-primary-container"
-                >
-                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">
-                    replay
-                  </span>
-                  Beli lagi
-                </button>
-              </div>
+              {#if canCancel(order) || canBuyAgain(order)}
+                <div class="mt-5 flex flex-col gap-2 sm:flex-row sm:justify-end">
+                  {#if canCancel(order)}
+                    <button
+                      type="button"
+                      onclick={() => cancelOrder(order)}
+                      class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border border-light-outline-variant px-5 py-2.5 font-label text-label-lg text-light-error transition-colors hover:bg-light-surface-container-low"
+                    >
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">
+                        cancel
+                      </span>
+                      Batalkan pesanan
+                    </button>
+                  {/if}
+                  {#if canBuyAgain(order)}
+                    <button
+                      type="button"
+                      onclick={() => buyAgain(order)}
+                      class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-light-primary px-5 py-2.5 font-label text-label-lg text-light-on-primary transition-colors hover:bg-light-primary-container"
+                    >
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">
+                        replay
+                      </span>
+                      Beli lagi
+                    </button>
+                  {/if}
+                </div>
+              {/if}
             </div>
           {/if}
         </article>

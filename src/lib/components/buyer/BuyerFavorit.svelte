@@ -17,25 +17,6 @@
 </script>
 
 <div class="flex flex-col gap-6">
-  <header class="flex flex-col gap-1.5">
-    <h1
-      class="font-headline text-headline-lg-mobile font-extrabold tracking-tight text-light-on-surface md:text-headline-lg"
-    >
-      Favorit
-    </h1>
-    <p class="font-body text-body-md text-light-on-surface-variant">
-      Simpan koleksi favoritmu dan lanjut belanja kapan saja.
-    </p>
-    <div class="mt-1" role="status">
-      <span
-        class="inline-flex items-center gap-1.5 rounded-full bg-pop-blue-soft px-3 py-1 font-label text-label-md text-light-primary"
-      >
-        <span class="material-symbols-outlined text-[14px]" aria-hidden="true">favorite</span>
-        {favoritProducts.length} produk
-      </span>
-    </div>
-  </header>
-
   {#if favoritProducts.length === 0}
     <div
       class="flex flex-col items-center rounded-[20px] border border-dashed border-light-outline-variant bg-light-surface-container-lowest px-6 py-12 text-center"

@@ -105,25 +105,6 @@
 </script>
 
 <div class="flex flex-col gap-6">
-  <header class="flex flex-col gap-1.5">
-    <h1
-      class="font-headline text-headline-lg-mobile font-extrabold tracking-tight text-light-on-surface md:text-headline-lg"
-    >
-      Profil
-    </h1>
-    <p class="font-body text-body-md text-light-on-surface-variant">
-      Kelola data diri dan alamat pengirimanmu.
-    </p>
-    <div class="mt-1" role="status">
-      <span
-        class="inline-flex items-center gap-1.5 rounded-full bg-pop-blue-soft px-3 py-1 font-label text-label-md text-light-primary"
-      >
-        <span class="material-symbols-outlined text-[14px]" aria-hidden="true">person</span>
-        {addresses.length} alamat tersimpan
-      </span>
-    </div>
-  </header>
-
   {#if saveMessage}
     <div
       class="flex items-center gap-2 rounded-[20px] border border-light-outline-variant bg-pop-blue-soft px-4 py-3 font-body text-body-md text-light-primary"
@@ -187,7 +168,7 @@
         </div>
       </form>
     {:else}
-      <div class="flex items-center gap-3 p-3 md:gap-4 md:p-4">
+      <div class="flex items-start gap-3 p-3 md:gap-4 md:p-4">
         <div
           class="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-pop-blue-deep via-light-primary to-pop-blue-sky font-headline text-title-md font-extrabold text-white md:h-20 md:w-20"
           aria-hidden="true"
@@ -204,17 +185,15 @@
           {#if user.phone}
             <p class="mt-0.5 font-body text-label-md text-light-on-surface-variant">{user.phone}</p>
           {/if}
-          <div class="mt-2.5">
-            <button
-              type="button"
-              onclick={startEdit}
-              class="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-light-outline-variant px-4 py-2 font-label text-label-md text-light-on-surface transition-colors hover:bg-light-surface-container-low"
-            >
-              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>
-              Edit
-            </button>
-          </div>
         </div>
+        <button
+          type="button"
+          onclick={startEdit}
+          class="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-light-outline-variant px-4 py-2 font-label text-label-md text-light-on-surface transition-colors hover:bg-light-surface-container-low"
+        >
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>
+          Edit
+        </button>
       </div>
     {/if}
   </section>
