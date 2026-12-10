@@ -22,12 +22,15 @@
   let nameInput = $state<HTMLInputElement>();
   let messageInput = $state<HTMLInputElement>();
 
+  let isBuyerRoute = $derived(page.url.pathname.startsWith('/buyer'));
   let hasStoreFooter = $derived(
     page.url.pathname === '/' ||
       page.url.pathname === '/keranjang' ||
-      page.url.pathname.startsWith('/produk/')
+      page.url.pathname.startsWith('/produk/') ||
+      isBuyerRoute
   );
   let hideMobileLauncher = $derived(hasStoreFooter || page.url.pathname === '/checkout');
+  let hideLauncher = $derived(isBuyerRoute);
 
   $effect(() => {
     if (shop.isLiveChatOpen && !wasOpen) {
@@ -304,7 +307,13 @@
     aria-label="Buka live chat demo"
     aria-expanded={shop.isLiveChatOpen}
     onclick={openChat}
-    class={`fixed bottom-5 right-5 z-40 ${hideMobileLauncher ? 'hidden md:inline-flex' : 'inline-flex'} h-14 cursor-pointer items-center gap-2 rounded-full bg-light-primary px-5 font-label text-label-lg text-light-on-primary shadow-lg transition-transform hover:scale-[1.03] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary`}
+    class={`fixed bottom-5 right-5 z-40 ${
+      hideLauncher
+        ? 'hidden'
+        : hideMobileLauncher
+          ? 'hidden md:inline-flex'
+          : 'inline-flex'
+    } h-14 cursor-pointer items-center gap-2 rounded-full bg-light-primary px-5 font-label text-label-lg text-light-on-primary shadow-lg transition-transform hover:scale-[1.03] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary`}
   >
     <span class="material-symbols-outlined" aria-hidden="true">chat</span>
     <span>Chat</span>

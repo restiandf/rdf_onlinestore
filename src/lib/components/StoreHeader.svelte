@@ -171,12 +171,15 @@
             onclick={() => {
               accountMenuOpen = !accountMenuOpen;
             }}
-            class="inline-flex items-center gap-1.5 px-3.5 h-9 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-md hover:bg-light-surface-container transition-colors duration-state-change whitespace-nowrap cursor-pointer"
+            class="inline-flex h-9 items-center gap-1.5 rounded-full bg-light-surface-container-low px-2 text-light-on-surface font-label text-label-md transition-colors duration-state-change hover:bg-light-surface-container whitespace-nowrap cursor-pointer sm:px-3.5"
           >
-            <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">
-              person
+            <span
+              class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-light-primary font-label text-label-md font-semibold text-light-on-primary"
+              aria-hidden="true"
+            >
+              {shop.user.name.charAt(0).toUpperCase()}
             </span>
-            <span class="hidden sm:inline max-w-28 truncate">{shop.user.name.split(' ')[0]}</span>
+            <span class="hidden max-w-28 truncate sm:inline">{shop.user.name.split(' ')[0]}</span>
           </button>
 
           {#if accountMenuOpen}
