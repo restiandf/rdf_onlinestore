@@ -11,7 +11,8 @@
   const accountMenuItems = [
     { href: '/buyer/pesanan', label: 'Pesanan Saya', icon: 'receipt_long' },
     { href: '/buyer/favorit', label: 'Favorit', icon: 'favorite' },
-    { href: '/buyer/profil', label: 'Profil', icon: 'person' }
+    { href: '/buyer/profil', label: 'Profil', icon: 'person' },
+    { href: '/seller/ringkasan', label: 'Pusat Seller', icon: 'storefront' }
   ] as const;
 
   async function goToCategory(category: ProductCategory) {

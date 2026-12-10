@@ -97,3 +97,28 @@ export interface OrderRecord {
   shippingCost: number;
   total: number;
 }
+
+export type SellerProductStatus = 'aktif' | 'draft' | 'habis';
+
+export interface SellerProduct {
+  id: string;
+  name: string;
+  category: string;
+  image: string;
+  price: number;
+  stock: number;
+  sold: number;
+  status: SellerProductStatus;
+}
+
+export type SellerOrderStatus = 'baru' | 'dikemas' | 'dikirim' | 'selesai';
+
+export interface SellerOrder {
+  id: string;
+  customer: string;
+  createdAt: string;
+  itemCount: number;
+  total: number;
+  courier: string;
+  status: SellerOrderStatus;
+}
