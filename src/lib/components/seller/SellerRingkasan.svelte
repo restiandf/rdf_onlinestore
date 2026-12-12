@@ -20,7 +20,7 @@
 <div class="flex flex-col gap-6">
   <section class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4" aria-label="Ringkasan penjualan">
     {#each kpis as kpi}
-      <article class="rounded-[20px] border border-light-outline-variant bg-light-surface-container-lowest p-4">
+      <article class="rounded-[16px] border border-[#DCE4EF] bg-white p-4 shadow-[0_8px_24px_rgba(36,78,119,0.06)]">
         <div class="flex items-center justify-between">
           <span class={`flex h-10 w-10 items-center justify-center rounded-xl ${kpi.color}`}>
             <span class="material-symbols-outlined text-[20px]" aria-hidden="true">{kpi.icon}</span>
