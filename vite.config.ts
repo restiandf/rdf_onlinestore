@@ -1,4 +1,4 @@
-import adapter from '@sveltejs/adapter-static';
+import adapter from '@sveltejs/adapter-node';
 import { sveltekit } from '@sveltejs/kit/vite';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'vite';
@@ -30,13 +30,7 @@ export default defineConfig(() => {
       },
       tailwindcss(),
       sveltekit({
-        adapter: adapter({
-          pages: 'dist',
-          assets: 'dist',
-          fallback: 'index.html',
-          precompress: false,
-          strict: false,
-        }),
+        adapter: adapter({ out: 'build' }),
       }),
     ],
     server: {
